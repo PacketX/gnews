@@ -160,7 +160,7 @@ for port in g.get_json("/grism/task/get_statistics_json")["statistics"]:
 | `/grism/task/get_statistics_json` | GET | 檢視 ※ | — | `statistics`(每埠:連線狀態、速率、封包與位元組數、各種丟棄與錯誤,arm64 機型另有 `inQueueFull`:封包核心發現接收佇列超過四分之三滿的次數)、`sessions`、`sessionsv6`、`filter`、`packet_type_counter` |
 | `/grism/task/get_lite_statistics_json` | GET | 檢視 ※ | — | 只有每埠統計,較輕量,適合高頻輪詢 |
 | `/grism/task/get_filter_counter` | GET | 檢視 | — | 每個篩選器的 `try_count`、`matched_count`、`matched_per_second` |
-| `/grism/task/get_tuple5live` | GET | 檢視 | — | 每個帶 `tuple5_live_hashtable_size` 屬性的篩選器目前 live 5-tuple 表裡的連線:`tuple5live[].filter_id` 與 `tuple5[]`,每筆 `[來源 IP, 來源埠, 目的 IP, 目的埠, 協定號, 剩餘秒數]`;grism_syslogd 把防火牆封鎖的連線推進這裡,Studio 流量統計 › 連線 頁在服務啟用時顯示它 |
+| `/grism/task/get_tuple5live` | GET | 檢視 | — | 每個帶 `tuple5_live_hashtable_size` 屬性的篩選器目前 live 5-tuple 表裡的連線:`tuple5live[].filter_id` 與 `tuple5[]`,每筆 `[來源 IP, 來源埠, 目的 IP, 目的埠, 協定號, 剩餘秒數]`;grism_syslogd 把防火牆封鎖的連線推進這裡,Studio 流量統計 › 封鎖連線 分頁在服務啟用時顯示它(每頁 20 筆、可搜尋) |
 | `/grism/task/get_country_counter` | GET | 檢視 | — | 依國家的流量計數。`country_counter[]` 每筆一直都有 `iso_code`、`packets`、`bytes`(該國出現過的每條連線雙向合計);引擎 2.11.44 / 2.9.47 起另有 `flows`、`in_packets`/`in_bytes`/`out_packets`/`out_bytes`(in = 遠端送往本地)、`in_flows`/`out_flows`(遠端 / 本地發起),頂層多了 `mode`(`both`:兩端各計一次,預設;`remote`:只計遠端那一端,任一埠設了 `side` 或 `args.countryLocalNetworks` 有值時)與 `local`、`unknown`、`undirected` 三個 `{packets, bytes, flows}`。舊欄位意義不變,舊程式照讀 |
 | `/grism/task/get_flow_service` | GET | 檢視 | — | 依服務分組的流量 |
 | `/grism/task/get_flow_table` | GET | 檢視 | — | 流量表內容 |
