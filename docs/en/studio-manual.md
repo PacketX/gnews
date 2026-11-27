@@ -416,9 +416,9 @@ The settings page has several sections (switched at the top); models differ a li
 | **System** | management IP, NTP server, timezone, DNS, power (reboot / halt) |
 | **Interfaces** | each port's enable, speed, description, side (WAN / LAN, which the country statistics go by; a change reloads the engine configuration), VPORT, LAN-bypass relays |
 | **Switch interfaces** | only on models with a Marvell switch in front (the Q16). See the warning below |
-| **Packet processing** | session tracking, deduplication, fragments and reassembly, live filter updates, matched-log syslog (one line per connection per interval, the matches in between counted into the next line's `repeats=`; the `blocked=` field's switch), tunnel inspection, heartbeat, MEC (S1AP/NGAP · GTP), SD-WAN tunnels, traffic classification |
+| **Packet processing** | session tracking, deduplication, fragments and reassembly, live filter updates, tunnel inspection, heartbeat, MEC (S1AP/NGAP · GTP), SD-WAN tunnels, traffic classification |
 | **Login authentication** | local accounts and levels, change my password, RADIUS / TACACS+, Allow Local Login Hosts |
-| **Logging** | syslog, NetFlow, DNS log, TLS log and the other outputs |
+| **Logging** | syslog, NetFlow, DNS log, TLS log and the other outputs; once a matched collector is added, the matched-log options shared by every matched collector appear under them: one line per connection per interval (the matches in between counted into the next line's `repeats=`), the interval, and whether the line carries `blocked=` |
 | **Services** | each service's state, enable and version; manual component update, service options, management access list, SNMP; the **crash debugging** card is here too |
 | **Alerts** | alert rules and thresholds, SNMP trap targets |
 | **Backup and restore** | download a backup, restore from file, factory reset |
