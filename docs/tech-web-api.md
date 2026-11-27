@@ -131,7 +131,7 @@ for port in g.get_json("/grism/task/get_statistics_json")["statistics"]:
 | `/grism/set_time_zone` | POST | 設定 | 表單 `timezone` | 例如 `Asia/Taipei` |
 | `/grism/get_snmp_read_community` | GET | 檢視 | — | 純文字 |
 | `/grism/set_snmp_read_community` | POST | 設定 | 表單 `read_community`(英數字) | |
-| `/grism/task/set_service_state` | POST | 設定 | 表單 `name` `enable`(1/0) | 立即啟動或停止服務:`sshd` `snmpd` `sub-snmpd` `lldpd` `grism_syslogd` `packetx_trap_dispatcher` `telnetd` `pyftpd` `pyhttpd` |
+| `/grism/task/set_service_state` | POST | 設定 | 表單 `name` `enable`(1/0)、選填 `restart`(1) | 立即啟動或停止服務:`sshd` `snmpd` `sub-snmpd` `lldpd` `grism_syslogd` `packetx_trap_dispatcher` `telnetd` `pyftpd` `pyhttpd`;`enable=1&restart=1` 時正在執行的服務會先停再啟動(讓它讀到新設定,例如 grism_syslogd 的埠與篩選器 ID),沒在執行就直接啟動 |
 | `/grism/task/get_mgmt_access` | GET | 管理 | — | 管理存取清單、受保護的埠、呼叫端位址 `client_ip` |
 | `/grism/task/set_mgmt_access` | POST | 管理 | 表單 `allow` | IPv4 位址或網段清單;空字串代表不限制。清單不含自己的位址時回 409,避免把自己鎖在外面 |
 | `/grism/task/get_local_login_hosts` | GET | 管理 | — | 啟用登入伺服器時仍可用本機帳號登入的來源位址 |

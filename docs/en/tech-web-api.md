@@ -131,7 +131,7 @@ A GET with nothing in its "Parameters" column takes none. "MIPS only" is the 6.6
 | `/grism/set_time_zone` | POST | config | form `timezone` | e.g. `Asia/Taipei` |
 | `/grism/get_snmp_read_community` | GET | view | — | text |
 | `/grism/set_snmp_read_community` | POST | config | form `read_community` (letters and digits) | |
-| `/grism/task/set_service_state` | POST | config | form `name` `enable` (1/0) | start or stop a service now: `sshd` `snmpd` `sub-snmpd` `lldpd` `grism_syslogd` `packetx_trap_dispatcher` `telnetd` `pyftpd` `pyhttpd` |
+| `/grism/task/set_service_state` | POST | config | form `name` `enable` (1/0), optional `restart` (1) | start or stop a service now: `sshd` `snmpd` `sub-snmpd` `lldpd` `grism_syslogd` `packetx_trap_dispatcher` `telnetd` `pyftpd` `pyhttpd`; with `enable=1&restart=1` a running service is stopped and started again (so it reads new settings, grism_syslogd's port and filter id for one), one that is not running is simply started |
 | `/grism/task/get_mgmt_access` | GET | admin | — | the management access list, the ports it guards, the caller's address `client_ip` |
 | `/grism/task/set_mgmt_access` | POST | admin | form `allow` | a list of IPv4 addresses or networks; empty means no restriction. 409 when the list leaves the caller's own address out, which would lock the caller out |
 | `/grism/task/get_local_login_hosts` | GET | admin | — | the addresses that may still sign in with local accounts while a sign-in server is on |
