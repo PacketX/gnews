@@ -287,15 +287,15 @@ for port in g.get_json("/grism/task/get_statistics_json")["statistics"]:
 
 | 端點 | 方法 | 等級 | 參數 | 說明 |
 |---|---|---|---|---|
-| `/grism/task/get_switch_interface` | GET | 檢視 | — | 各埠:啟用、連線、速率、FEC(`fec` 設定值、`fec_oper` 實際值)、`state`(交換器的埠狀態,`Reset` 表示沒有建立)、`fec_support`(這個速率可用的 FEC)與 `fec_support_by_speed`、光模組資訊 |
-| `/grism/task/set_switch_interface` | POST | 設定 | JSON:各埠設定 | 逐埠修改一般設定檔;速率跑不了的 FEC(例如 100G 配 FC)回 400,不寫入、不重啟交換器 |
+| `/grism/task/get_switch_interface` | GET | 檢視 | — | 各埠:啟用、連線、速率、FEC(`fec` 設定值、`fec_oper` 實際值)、`state`(交換器的埠狀態,`Reset` 表示沒有建立)、`fec_support`(這個速率可用的 FEC)與 `fec_support_by_speed`、光模組資訊;頂層 `active` 是交換器實際讀的設定檔(`normal.config`、`custom.config` 或預設檔之一) |
+| `/grism/task/set_switch_interface` | POST | 設定 | JSON:各埠設定 | 逐埠修改一般設定檔;速率跑不了的 FEC(例如 100G 配 FC)回 400,不寫入、不重啟交換器;交換器讀的不是 `normal.config` 時回 409(先用 `set_cpss_config_default` 切過去),否則寫了也不會生效 |
 | `/grism/task/get_switch_interface_custom` | GET | 檢視 | — | 純文字:自訂設定檔 |
-| `/grism/task/submit_switch_interface_custom` | POST | 設定 | 請求本文即設定檔內容 | 寫入自訂設定檔 |
-| `/grism/task/get_cpss_config_list` | GET | 檢視 | — | 可用的設定檔與目前使用的是哪一個 |
+| `/grism/task/submit_switch_interface_custom` | POST | 設定 | 請求本文即設定檔內容 | 寫入自訂設定檔;交換器讀的不是 `custom.config` 時回 409 |
+| `/grism/task/get_cpss_config_list` | GET | 檢視 | — | 可用的設定檔(`normal.config`、`custom.config` 與各預設檔)與目前使用的是哪一個 |
 | `/grism/task/get_cpss_config` | GET | 檢視 | `path` | 純文字:讀取一個設定檔 |
 | `/grism/task/submit_cpss_config` | POST | 設定 | 表單 `path` `data` | 寫入一個設定檔(不重啟) |
 | `/grism/task/set_cpss_config_default` | GET | 設定 | `path` | 切換使用的設定檔 |
-| `/grism/task/get_cpss_service` | GET | 檢視 | — | 交換器服務是否在執行 |
+| `/grism/task/get_cpss_service` | GET | 檢視 | — | 交換器服務是否在執行;`config` 是它實際讀的設定檔,`configured` 是裝置設定(`switch_interface`)記的模式,兩者可能不一致,頁面以前者為準 |
 | `/grism/task/set_cpss_restart` | POST | 設定 | — | 手動重啟交換器服務 |
 | `/grism/task/get_cpss_status` | GET | 檢視 | — | 文字:交換器各埠狀態 |
 | `/grism/task/get_cpss_statistics` | GET | 檢視 | — | 文字:交換器各埠計數 |

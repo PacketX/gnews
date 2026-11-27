@@ -287,15 +287,15 @@ A **module** is a feature described by a few fields: the device renders the filt
 
 | Call | Method | Level | Parameters | What it does |
 |---|---|---|---|---|
-| `/grism/task/get_switch_interface` | GET | view | — | each port: enabled, link, speed, FEC (`fec` as set, `fec_oper` as run), `state` (the switch's port state; `Reset` = not built), `fec_support` (the FEC this speed can run) and `fec_support_by_speed`, transceiver details |
-| `/grism/task/set_switch_interface` | POST | config | JSON: the ports' settings | edit the normal configuration port by port; a FEC the speed cannot run (FC at 100G, say) answers 400, nothing written, the switch not restarted |
+| `/grism/task/get_switch_interface` | GET | view | — | each port: enabled, link, speed, FEC (`fec` as set, `fec_oper` as run), `state` (the switch's port state; `Reset` = not built), `fec_support` (the FEC this speed can run) and `fec_support_by_speed`, transceiver details; the top-level `active` is the file the switch reads (`normal.config`, `custom.config` or a preset) |
+| `/grism/task/set_switch_interface` | POST | config | JSON: the ports' settings | edit the normal configuration port by port; a FEC the speed cannot run (FC at 100G, say) answers 400, nothing written, the switch not restarted; 409 while the switch reads a file other than `normal.config` (switch first with `set_cpss_config_default`), since a write would change nothing |
 | `/grism/task/get_switch_interface_custom` | GET | view | — | text: the custom configuration |
-| `/grism/task/submit_switch_interface_custom` | POST | config | the body is the configuration | write the custom configuration |
-| `/grism/task/get_cpss_config_list` | GET | view | — | the configurations there are, and which is in use |
+| `/grism/task/submit_switch_interface_custom` | POST | config | the body is the configuration | write the custom configuration; 409 while the switch reads a file other than `custom.config` |
+| `/grism/task/get_cpss_config_list` | GET | view | — | the configurations there are (`normal.config`, `custom.config` and the presets), and which is in use |
 | `/grism/task/get_cpss_config` | GET | view | `path` | text: one configuration |
 | `/grism/task/submit_cpss_config` | POST | config | form `path` `data` | write one configuration (no restart) |
 | `/grism/task/set_cpss_config_default` | GET | config | `path` | switch to another configuration |
-| `/grism/task/get_cpss_service` | GET | view | — | whether the switch service is running |
+| `/grism/task/get_cpss_service` | GET | view | — | whether the switch service is running; `config` is the file it reads, `configured` the mode the device's settings (`switch_interface`) record -- the two can differ, and the page goes by the first |
 | `/grism/task/set_cpss_restart` | POST | config | — | restart the switch service by hand |
 | `/grism/task/get_cpss_status` | GET | view | — | text: the switch's port status |
 | `/grism/task/get_cpss_statistics` | GET | view | — | text: the switch's port counters |
