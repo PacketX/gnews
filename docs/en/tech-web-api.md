@@ -130,7 +130,9 @@ A GET with nothing in its "Parameters" column takes none. "MIPS only" is the 6.6
 | `/grism/get_time_zone` | GET | view | — | `{"timezone":[{"Asia/Taipei":1}, …]}`; the one with 1 is current |
 | `/grism/set_time_zone` | POST | config | form `timezone` | e.g. `Asia/Taipei` |
 | `/grism/get_snmp_read_community` | GET | view | — | text |
-| `/grism/set_snmp_read_community` | POST | config | form `read_community` (letters and digits) | |
+| `/grism/set_snmp_read_community` | POST | config | form `read_community` (letters and digits) | also kept on the device and put back after a firmware update |
+| `/grism/get_snmp_v3_users` | GET | config | — | JSON: `users[]` (`name`, `access` ro/rw, `level` auth/priv, `auth` SHA/MD5, `priv` AES/DES/empty, `auth_set`/`priv_set` whether a password is set — never the password), `auth_protocols`, `priv_protocols`, `max`, `min_password`, `kept` |
+| `/grism/set_snmp_v3_users` | POST | config | JSON `{"users": [{name, access, level, auth, auth_pass, priv, priv_pass}]}`, the whole list, replacing every v3 user on the device; an empty password keeps that user's current one (required for a new or renamed user), 8–64 characters without spaces, quotes, backslash or `#` | 400 with the reason; on success the SNMP agent restarts, and the settings are kept on the device and put back after a firmware update |
 | `/grism/task/set_service_state` | POST | config | form `name` `enable` (1/0), optional `restart` (1) | start or stop a service now: `sshd` `snmpd` `sub-snmpd` `lldpd` `grism_syslogd` `packetx_trap_dispatcher` `telnetd` `pyftpd` `pyhttpd`; with `enable=1&restart=1` a running service is stopped and started again (so it reads new settings, grism_syslogd's port and filter id for one), one that is not running is simply started |
 | `/grism/task/get_mgmt_access` | GET | admin | — | the management access list, the ports it guards, the caller's address `client_ip` |
 | `/grism/task/set_mgmt_access` | POST | admin | form `allow` | a list of IPv4 addresses or networks; empty means no restriction. 409 when the list leaves the caller's own address out, which would lock the caller out |
