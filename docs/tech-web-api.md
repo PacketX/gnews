@@ -132,7 +132,7 @@ for port in g.get_json("/grism/task/get_statistics_json")["statistics"]:
 | `/grism/get_snmp_read_community` | GET | 檢視 | — | 純文字 |
 | `/grism/set_snmp_read_community` | POST | 設定 | 表單 `read_community`(英數字) | 也記在設備上,韌體更新後自動放回 |
 | `/grism/get_snmp_v3_users` | GET | 設定 | — | JSON:`users[]`(`name`、`access` ro/rw、`level` auth/priv、`auth` SHA/MD5、`priv` AES/DES/空字串、`auth_set`/`priv_set` 是否有密碼,不回傳密碼本身)、`auth_protocols`、`priv_protocols`、`max`、`min_password`、`kept` |
-| `/grism/set_snmp_v3_users` | POST | 設定 | JSON `{"users": [{name, access, level, auth, auth_pass, priv, priv_pass}]}`,整份清單取代設備上所有 v3 帳號;密碼留空表示沿用該帳號目前的密碼(新帳號或改名必填),8–64 字元、不可含空白、引號、反斜線或 `#` | 400 附原因;成功時 SNMP 代理程式重新啟動,設定也記在設備上,韌體更新後自動放回 |
+| `/grism/set_snmp_v3_users` | POST | 設定 | JSON `{"users": [{name, access, level, auth, auth_pass, priv, priv_pass}]}`,整份清單取代設備上所有 v3 帳號,`access` 只接受 `ro`(SNMP 寫入功能已關閉,`rw` 回 400);密碼留空表示沿用該帳號目前的密碼(新帳號或改名必填),8–64 字元、不可含空白、引號、反斜線或 `#` | 400 附原因;成功時 SNMP 代理程式重新啟動,設定也記在設備上,韌體更新後自動放回 |
 | `/grism/task/set_service_state` | POST | 設定 | 表單 `name` `enable`(1/0)、選填 `restart`(1) | 立即啟動或停止服務:`sshd` `snmpd` `sub-snmpd` `lldpd` `grism_syslogd` `packetx_trap_dispatcher` `telnetd` `pyftpd` `pyhttpd`;`enable=1&restart=1` 時正在執行的服務會先停再啟動(讓它讀到新設定,例如 grism_syslogd 的埠與篩選器 ID),沒在執行就直接啟動 |
 | `/grism/task/get_mgmt_access` | GET | 管理 | — | 管理存取清單、受保護的埠、呼叫端位址 `client_ip` |
 | `/grism/task/set_mgmt_access` | POST | 管理 | 表單 `allow` | IPv4 位址或網段清單;空字串代表不限制。清單不含自己的位址時回 409,避免把自己鎖在外面 |
