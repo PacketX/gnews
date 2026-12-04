@@ -148,6 +148,7 @@ A GET with nothing in its "Parameters" column takes none. "MIPS only" is the 6.6
 | `/grism/task/get_running_file` | GET | view | `filename` | one of them |
 | `/grism/task/del_running` | GET | operator | `name` | delete one of the extra files |
 | `/grism/task/submitxml` | POST | operator | form `data`=`<run>` XML, `filename` (`run.xml` or `run<N>.xml`) | **replaces** that file and reloads; it survives a reboot |
+| `/grism/task/submitxml?filename=run<N>.xml` | POST | operator | multipart part `file` = the XML file | streamed to disk, any size `/data` has room for (use it for big list files); answers `{ok, filename, size}`, 413 when there is no room. Supported where `get_capabilities` lists `agent.submit_file`; older firmware answers 200 and writes nothing |
 | `/grism/task/submit_instant` | POST | operator | form `data`=`<run>` XML | loaded **in addition to** what is there, and not saved; an empty `<run></run>` removes it |
 | `/grism/task/get_save_xml_list` | GET | view | — | the saved configurations (the Studio's "Save") |
 | `/grism/task/get_save_xml` | POST | view | form `name` | one saved configuration |

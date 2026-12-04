@@ -148,6 +148,7 @@ for port in g.get_json("/grism/task/get_statistics_json")["statistics"]:
 | `/grism/task/get_running_file` | GET | 檢視 | `filename` | 取回其中一個檔案 |
 | `/grism/task/del_running` | GET | 操作 | `name` | 刪除一個額外的執行設定檔 |
 | `/grism/task/submitxml` | POST | 操作 | 表單 `data`=`<run>` XML、`filename`(`run.xml` 或 `run<N>.xml`) | **取代**該檔並重新載入,重開機後仍在 |
+| `/grism/task/submitxml?filename=run<N>.xml` | POST | 操作 | multipart 欄位 `file`=XML 檔 | 串流寫入,大小只受 `/data` 空間限制(大型名單檔用這個);回 `{ok, filename, size}`,空間不足 413。`get_capabilities` 的 `agent.submit_file` 存在才支援,較舊的韌體會回 200 卻什麼都沒寫 |
 | `/grism/task/submit_instant` | POST | 操作 | 表單 `data`=`<run>` XML | 在現有設定之外**額外**載入,不存檔;送空的 `<run></run>` 即清除 |
 | `/grism/task/get_save_xml_list` | GET | 檢視 | — | 已儲存的設定(Studio 的「儲存」) |
 | `/grism/task/get_save_xml` | POST | 檢視 | 表單 `name` | 取回一份已儲存的設定 |
