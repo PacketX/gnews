@@ -2,6 +2,31 @@
 
 The ARM64 models: Q16, F3T1G4, T4G12, H2. The MIPS64 models' notes are [here](/en/release-mips.md).
 
+## GRISM-7.6.261205.1
+\- function added \-
+- ACL rule tables module: applied under Settings → Modules, the packet-handling page gains an ACL tab that reads the existing chains as one rule table per ingress (top to bottom, first match wins); conditions, actions and filters are edited in place, rows dragged into order, with undo and an apply that rolls back unless confirmed in time
+- the Overview shows the filters and chains as rule tables and marks the rules nothing can reach; with no session the sign-in dialog opens by itself
+- firewall syslog blocking: Settings → Services sets it on, its UDP port, its filter and the hold time; Traffic gains a Blocked page with search and paging
+- SNMPv3 users and passwords are set on the SNMP page and kept across a firmware update
+- Export → other config files takes an upload, a large list sent streamed
+- a filter step in the chain editor takes a note
+- the HL1's QSFP56 port mode (1x100G / 2x50G / 4x25G ...) and FEC are switched under Settings → Interfaces
+
+\- bug fixed \-
+- fix a whole configuration failing to load when an entry of a large list held a line break; the configuration check points such entries out beforehand
+- fix comments inside filters and chains being lost when the configuration was submitted from the web page
+- fix the firmware update page: it could report the update complete while the device was only about to reboot, and the sign-out when the device came back hid the result
+- fix a switch-port change taking no effect when the switch page's mode and the file the switch reads disagreed
+
+\- item changed \-
+- SNMP write access is off by default (no writable community, no packetxsnmp-w user)
+- the matched-packet syslog sends one line per connection per interval (60 s by default) with a repeat count; blocked= is an option, off by default, set with the matched collectors under Settings → Logging
+- firewall syslog blocking (grism_syslogd) reads the FortiGate format; a full block table replaces the entry expiring soonest and says to enlarge it
+
+\- MEC \-
+- MEC breakout module: the rules table takes 36 rows, up from 12
+
+
 ## GRISM-7.6.261125.1
 \- bug fixed \-
 - fix the online update: the install could be started before the download was complete (and then did nothing), and a first download could be reported as making no progress
