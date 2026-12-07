@@ -144,7 +144,7 @@ for port in g.get_json("/grism/task/get_statistics_json")["statistics"]:
 | 端點 | 方法 | 等級 | 參數 | 說明 |
 |---|---|---|---|---|
 | `/grism/task/get_running` | GET | 檢視 | — | XML:目前的 `run.xml` |
-| `/grism/task/get_running_filelist` | GET | 檢視 | — | 執行中的設定檔清單(`run.xml` 與額外的 `run<N>.xml`) |
+| `/grism/task/get_running_filelist` | GET | 檢視 | — | 執行中的設定檔清單(`run.xml` 與額外的 `run<N>.xml`);`files` 列出每個檔案的 `size`,run 檔另附它定義的篩選器編號(`filters`,pywww 1.50.43 / 1.48.49) |
 | `/grism/task/get_running_file` | GET | 檢視 | `filename` | 取回其中一個檔案 |
 | `/grism/task/del_running` | GET | 操作 | `name` | 刪除一個額外的執行設定檔 |
 | `/grism/task/submitxml` | POST | 操作 | 表單 `data`=`<run>` XML、`filename`(`run.xml` 或 `run<N>.xml`) | **取代**該檔並重新載入,重開機後仍在 |

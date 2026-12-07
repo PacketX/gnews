@@ -144,7 +144,7 @@ A GET with nothing in its "Parameters" column takes none. "MIPS only" is the 6.6
 | Call | Method | Level | Parameters | What it does |
 |---|---|---|---|---|
 | `/grism/task/get_running` | GET | view | — | XML: the `run.xml` in force |
-| `/grism/task/get_running_filelist` | GET | view | — | the running configuration files (`run.xml` and any `run<N>.xml`) |
+| `/grism/task/get_running_filelist` | GET | view | — | the running configuration files (`run.xml` and any `run<N>.xml`); `files` gives each one's `size` and, for a run file, the filter ids it defines (`filters`, pywww 1.50.43 / 1.48.49) |
 | `/grism/task/get_running_file` | GET | view | `filename` | one of them |
 | `/grism/task/del_running` | GET | operator | `name` | delete one of the extra files |
 | `/grism/task/submitxml` | POST | operator | form `data`=`<run>` XML, `filename` (`run.xml` or `run<N>.xml`) | **replaces** that file and reloads; it survives a reboot |
