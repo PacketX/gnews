@@ -197,7 +197,7 @@ for port in g.get_json("/grism/task/get_statistics_json")["statistics"]:
 |---|---|---|---|---|
 | `/grism/task/get_storages` | GET | 檢視 | — | 儲存空間清單與使用量;每個也帶 `dir`、目前掛在上面的 `mounted` `source` `fstype`,以及 `used_by`(正在寫入它的 run*.xml 輸出) |
 | `/grism/task/test_storage` | POST | 設定 | JSON `type` `dev` `options` | 掛到暫存目錄、寫一個測試檔再卸下,不改任何設定;回 `ok` `stage` `error` `total_kb` `free_kb` `notes`,15 秒沒回應即放棄 |
-| `/grism/task/mount_storage` | POST | 設定 | JSON `name` `enable` `type` `dev` `options` | 立刻掛上(或卸下)並記錄設定,掛不上時放回原本的掛載;使用中回 409。換裝置或選項:重新載入設定。arm64 啟用或停用:pywww 接著重新啟動引擎(`engine`:`restarted`)。MIPS 啟用或停用要重開機,這裡回 400。還有輸出寫在上面時不能停用(409) |
+| `/grism/task/mount_storage` | POST | 設定 | JSON `name` `enable` `type` `dev` `options` `remount` | 立刻掛上(或卸下)並記錄設定,掛不上時放回原本的掛載;使用中回 409。設定沒變時回 `stage`:`unchanged`,除非帶 `remount`:`true`(重新掛載,例如伺服器改過匯出後)。換裝置或選項:重新載入設定。arm64 啟用或停用:pywww 接著重新啟動引擎(`engine`:`restarted`)。MIPS 啟用或停用要重開機,這裡回 400。還有輸出寫在上面時不能停用(409) |
 | `/grism/task/get_storage_file_list` | POST | 檢視 | 表單 `name`(儲存空間,如 `H1`)、`dir` | `file_list`:`[類型, 名稱, 位元組, 修改時間]`,類型 0 是目錄、1 是檔案 |
 | `/grism/task/download_storage_file` | GET | 操作 | `name` `dir` `filename`,可選 `offset` `limit` | 下載檔案;`offset`/`limit` 可只取一段,用來跟讀仍在寫入的擷取檔 |
 | `/grism/task/del_storage_file` | POST | 操作 | 表單 `name` `dir` `filename` | 刪除檔案 |
