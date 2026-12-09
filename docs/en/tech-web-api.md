@@ -212,6 +212,9 @@ A GET with nothing in its "Parameters" column takes none. "MIPS only" is the 6.6
 | `/grism/task/set_alert_rules` | POST | config | JSON `rules`, optionally `trap_targets` | a rule: `id` `enable` `threshold` `sustain` `clear`; a trap target: `enable` `host` `port` `community` |
 | `/grism/task/ack_alert` | POST | operator | JSON `key` (`*` for all) | acknowledge |
 | `/grism/task/test_alert_trap` | POST | config | JSON `trap_targets` | send a test trap |
+| `/grism/task/get_alert_email` | GET | config | — | the alert e-mail settings: `enable` `server` `port` `security` (`starttls` / `ssl` / `none`) `verify` `username` `from` `to` (at most 8) `cleared` (mail clears too) `lang` (`zh` / `en`); never the password, only `password_set` |
+| `/grism/task/set_alert_email` | POST | config | JSON, the fields above and `password` | the whole set at once; `password` left out or sent as `********` keeps the stored one, an empty one clears it. Enabled, it needs a server, a sender and a recipient, else 400 |
+| `/grism/task/test_alert_email` | POST | config | JSON, the same fields | a test mail with the settings in the request (saved or not; the stored password where none is given); answers `ok`, `error` (the account refused, a certificate not trusted, no connection ...) and `refused` (recipients the server would not take) |
 
 ### Automation (agents)
 

@@ -212,6 +212,9 @@ for port in g.get_json("/grism/task/get_statistics_json")["statistics"]:
 | `/grism/task/set_alert_rules` | POST | 設定 | JSON `rules`,可選 `trap_targets` | 規則欄位:`id` `enable` `threshold` `sustain` `clear`;trap 目標:`enable` `host` `port` `community` |
 | `/grism/task/ack_alert` | POST | 操作 | JSON `key`(`*` 代表全部) | 確認告警 |
 | `/grism/task/test_alert_trap` | POST | 設定 | JSON `trap_targets` | 送一個測試 trap |
+| `/grism/task/get_alert_email` | GET | 設定 | — | 告警郵件設定:`enable` `server` `port` `security`(`starttls` / `ssl` / `none`)`verify` `username` `from` `to`(最多 8 位)`cleared`(解除也寄)`lang`(`zh` / `en`);不回傳密碼,只有 `password_set` |
+| `/grism/task/set_alert_email` | POST | 設定 | JSON,欄位同上加 `password` | 整組設定一次送出;`password` 沒給或給 `********` 保留原密碼,空字串清除。啟用時需要伺服器、寄件人與至少一位收件人,否則 400 |
+| `/grism/task/test_alert_email` | POST | 設定 | JSON,欄位同上 | 用請求裡的設定(不必先儲存,沒給密碼用已存的)寄一封測試信;回 `ok`、`error`(伺服器拒絕帳密、憑證不受信任、連不上等)、`refused`(被拒收的收件人) |
 
 ### 自動化(agent)
 

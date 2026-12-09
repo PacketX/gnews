@@ -420,7 +420,7 @@ The settings page has several sections (switched at the top); models differ a li
 | **Login authentication** | local accounts and levels, change my password, RADIUS / TACACS+, Allow Local Login Hosts |
 | **Logging** | syslog, NetFlow, DNS log, TLS log and the other outputs; once a matched collector is added, the matched-log options shared by every matched collector appear under them: one line per connection per interval (the matches in between counted into the next line's `repeats=`), the interval, and whether the line carries `blocked=` |
 | **Services** | each service's state, enable and version; manual component update, service options, management access list, SNMP; the **crash debugging** card is here too |
-| **Alerts** | alert rules and thresholds, SNMP trap targets |
+| **Alerts** | alert rules and thresholds, SNMP trap targets, e-mail |
 | **Backup and restore** | download a backup, restore from file, factory reset |
 | **Firmware** | current version, upload firmware, online update |
 | **Raw configuration** | edit the device's XML configuration directly |
@@ -442,6 +442,8 @@ Switches on the three features MEC breakout needs together (S1AP/NGAP correlatio
 ![Settings: alerts](../img/manual/en/set-alerts.png)
 
 The device checks every 10 seconds whether or not anyone has the page open. Rules: CPU (packet engine excluded), memory, disks, temperature, fan failure, packet-engine zombie processes, a service not running, input drops, MEC table fill, a filter list not applied, receive queue full (a packet core found a port's receive queue over three quarters full: the core is behind, and the NIC drops frames it does not count; arm64 models, `inQueueFull` in `get_statistics_json`); each has a threshold, a clear threshold and a hold time. Raising and clearing are written to the system log and sent as SNMPv2c traps to the "SNMP trap targets" (several allowed; "send a test trap" checks the receiver at once); syslog goes out through "Logging". The boot, shutdown and power notifications come from the `packetx_trap_dispatcher` service, enabled under Services.
+
+The "E-mail" card mails the same alerts: the SMTP server, the encryption (STARTTLS 587, SSL/TLS 465 or none, 25), a user name and password where the server wants one, the sender and up to 8 recipients (type an address and press Enter to make it a tag), whether clearing is mailed too, whether the server's certificate is checked, and the mail's language (Chinese or English). "Send a test e-mail" sends one with the settings on the page, applied or not, and says what went wrong when it fails (the account refused, a certificate not trusted, no connection ...). Alerts that come together go in one mail and two mails are at least a minute apart; a mail that cannot be sent is tried twice more, then given up, and the next mail says so. With `packetx_trap_dispatcher` on, the boot, shutdown and power notifications are mailed too. The password stays on the device and shows as `********`; the settings go into the backup.
 
 **Services**
 
