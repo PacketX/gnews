@@ -114,7 +114,7 @@ A GET with nothing in its "Parameters" column takes none. "MIPS only" is the 6.6
 | `/grism/task/get_service_versions` | GET | view | — | the version of each component: `grism`, `pywww`, nginx, snmpd, sshd… |
 | `/grism/task/get_service_status` | GET | view | — | `service_status`: `state`, `pids` and `ports` of every service |
 | `/grism/task/get_status` | GET | view | — | `{"loading","message","gdp_loading"}`: whether a configuration is being loaded |
-| `/grism/get_log` | GET | view | — | text: the system log, `log.txt` |
+| `/grism/get_log` | GET | view | — | text: the system log, `log.txt`. Served by nginx as a file, so HTTP `Range` works (`bytes=-N` for the last N bytes, `bytes=A-` for what was added after A; past the file's end, 416 with `Content-Range: bytes */<size>`), through GRISM Manager's proxy as well |
 | `/grism/task/get_log_files` | GET | view | — | the system log files (`log.txt` and the `log.txt.1`–`.4` it rotated into): name, size, time; then the copies the box writes to its own disk every 30 s, `kept-log.txt`, `kept-log.txt.1`–`.4` (with `"kept": true`; they outlive a reboot or a power cut) |
 | `/grism/task/get_log_file` | GET | view | `name` (`log.txt`, `log.txt.1`–`.4`, `kept-log.txt`, `kept-log.txt.1`–`.4`) | plain text: that system log file |
 | `/grism/task/download_logs` | GET | view | — | every system log file, the copies on the disk included, in one `<model>-log-<date-time>.zip` |
