@@ -274,6 +274,7 @@ for port in g.get_json("/grism/task/get_statistics_json")["statistics"]:
 | `/grism/task/reboot` | POST | 設定 | — | 重開機 |
 | `/grism/task/halt` | POST | 管理 | — | 關機 |
 | `/grism/task/clear_log` | POST | 設定 | — | 清空系統記錄 |
+| `/grism/task/get_audit` | GET | 設定 | `limit`(預設 200)、`before=<id>`(更早一頁)、`since=<id>`(之後新增的)、`q`(帳號、位址或內容的子字串)、`action`(類別)、`who`(帳號)、`from` / `to`(epoch 秒)、`failed=1`(只看被拒與失敗)、`format=csv`(下載) | **稽核紀錄**:誰在何時從哪裡做了什麼。`{"audit": [{id, ts, who, ip, action, detail, level, ok}], "more", "info"}`,新的在前;`action` 為 signin、account、alert、packet、firmware、system、file、config、other 之一。存在設備自己的磁碟上,重開機與更新韌體都不會清掉(系統記錄 `log.txt` 在 tmpfs,重開機就沒了);不隨備份帶走,超過 1 MB 輪替一次。第一次啟動時會把 `log.txt` 現有的操作紀錄匯入 |
 | `/grism/task/set_debug_core` | GET | 設定 | `enable`(1/0) | 開關 core dump |
 | `/grism/task/get_core_file` | GET | 設定 | `name` | 下載 core 檔 |
 | `/grism/task/del_core_file` | GET | 設定 | `name` | 刪除 core 檔 |

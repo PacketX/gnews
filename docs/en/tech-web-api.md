@@ -272,6 +272,7 @@ A module may also live in a configuration file other than run.xml (run1.xml .. r
 | `/grism/task/reboot` | POST | config | — | reboot |
 | `/grism/task/halt` | POST | admin | — | halt |
 | `/grism/task/clear_log` | POST | config | — | empty the system log |
+| `/grism/task/get_audit` | GET | config | `limit` (200 by default), `before=<id>` (the page before), `since=<id>` (what came after), `q` (a substring of the account, address or detail), `action` (a kind), `who` (an account), `from` / `to` (epoch seconds), `failed=1` (refusals and failures alone), `format=csv` (a download) | **the audit trail**: who did what, when, from where. `{"audit": [{id, ts, who, ip, action, detail, level, ok}], "more", "info"}`, newest first; `action` is one of signin, account, alert, packet, firmware, system, file, config, other. Kept on the box's own disk, so a reboot or a firmware update does not empty it (the system log `log.txt` is on a tmpfs and goes with a reboot); not carried by a backup, rotated once past 1 MB. The first start imports the operations already in `log.txt` |
 | `/grism/task/set_debug_core` | GET | config | `enable` (1/0) | core dumps on or off |
 | `/grism/task/get_core_file` | GET | config | `name` | download a core file |
 | `/grism/task/del_core_file` | GET | config | `name` | delete a core file |
