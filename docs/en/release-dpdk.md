@@ -2,6 +2,35 @@
 
 The ARM64 models: Q16, F3T1G4, T4G12, H2. The MIPS64 models' notes are [here](/en/release-mips.md).
 
+## GRISM-7.6.261210.1
+\- function added \-
+- the chains tab gains a rules-table view in which the chains are edited as rule tables (in place of the ACL module's tab)
+- packet handling opens run1..run15.xml as well as run.xml, and the menu beside Load from device adds, uploads, downloads and deletes them; the filters of the other files can be viewed in place
+- a search of the packet-handling configuration (Ctrl+K): where a port, a filter, an output or an IP address appears
+- Settings → System sets the storages, a disk or an NFS share, with a trial before it is applied
+- alerts by e-mail, under Settings → Alerts
+- the system log gains Events and Audit views: events filtered by level, source and time with repeats merged; the audit trail keeps every sign-in and change on the device's disk
+- the system log is also kept on the device's disk every 30 seconds, and outlives a reboot or a power cut
+- the capture page remembers the interfaces, filter, storage and folder chosen last
+- H1 and HL1 firmware
+- the H1's QSFP56 port mode is set as the HL1's
+
+\- bug fixed \-
+- fix an output's bandwidth limits (minbps / maxbps) not taking proper effect
+- fix a configuration sent while another was loading possibly not taking effect for a while
+- fix accounts coming out of a firmware update or a restore as administrators
+- fix the storage list not showing while a network storage does not answer
+- fix captures and log files not downloading through GRISM Manager; the Overview's rules table reads better
+- fix some conditions that need both directions of a connection not matching while a replay or a storage output ran
+- fix the HL1's QSFP56 ports going back to their defaults after a firmware update
+
+\- item changed \-
+- the CPU alert is the packet engine's CPU usage
+- the web service runs as an unprivileged account and the account files are root's alone; settings and logs survive a power cut better
+- fewer, shorter system log lines, and a faster system log page with a large log
+- fewer needless reads and writes of the device's built-in storage
+
+
 ## GRISM-7.6.261205.1
 \- function added \-
 - ACL rule tables module: applied under Settings → Modules, the packet-handling page gains an ACL tab that reads the existing chains as one rule table per ingress (top to bottom, first match wins); conditions, actions and filters are edited in place, rows dragged into order, with undo and an apply that rolls back unless confirmed in time
