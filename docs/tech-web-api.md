@@ -261,6 +261,8 @@ for port in g.get_json("/grism/task/get_statistics_json")["statistics"]:
 | `/grism/task/update_download` | GET | 管理 | `version`, `tok`(選填) | 讓設備自行下載指定版本;回應在下載完成後才回來。`tok` 是呼叫端為這次下載取的名字(任意字串),之後的進度查詢帶同一個值。開始時會先清掉上一次下載留下的映像檔。沒有這個型號的版本回 404,下載失敗回 500 並附原因(pywww 1.50.25 / 1.48.25 起) |
 | `/grism/task/update_download_check` | GET | 檢視 | `tok`(選填) | 純文字 `已下載,總大小`(位元組)。帶了 `tok` 而設備沒看過這個值(下載尚未開始)回 `0,0`,所以在 `update_download` 之前送出的查詢不會把上一次下載完成的檔案當成這一次的;傳輸中回報正在寫入的檔案大小,兩數相等才算完成 |
 | `/grism/task/update_download_update` | GET | 管理 | — | 套用已下載的韌體。下載還在進行、沒有映像檔、或映像檔大小與總大小不符時回 409 並附原因,不會寫入觸發檔 |
+| `/grism/task/get_firmware_kept` | GET | 管理 | — | 設備保留在自己磁碟上的韌體映像(pywww 1.50.57 / 1.48.64 起):`current`(目前執行的)、`previous`(可以回去的那一版)、`pending`(正在安裝、還沒確認執行的),各有 `version`、`revision`、`model`、`size`、`kept`(時間)、`via`(`upload` / `online`)、`who`;另有 `running`、`free`、`can_rollback` 與不能回去時的原因 `why`。經由 pywww 安裝的映像(手動上傳、線上更新、GRISM Manager 的韌體工作)才會保留,而且要等設備確實執行了才算數;用 scp 加 `.okc` 直接放進去的不會保留 |
+| `/grism/task/rollback_firmware` | POST | 管理 | — | 回到 `previous` 那一版:和更新韌體一樣交給設備安裝(MIPS 會重開機,ARM64 重啟服務),設定與帳號照樣沿用;回來後兩個版本對調,再呼叫一次就回到原本那一版。有更新或下載正在進行、有映像等待安裝、保留的映像是別的型號、設備已經在執行這一版、或映像檔損毀時回 409 並附原因;`/data` 空間不足回 507。成功回 `{ok, version, from}` |
 | `/grism/task/upload_component` | POST | 管理 | 表單 `target`(`grism-studio` 或 `pywww`);multipart `file` | 只更換單一元件 |
 | `/grism/task/backup` | POST | 管理 | — | 產生備份 |
 | `/grism/task/download_backup` | GET | 管理 | — | 下載剛產生的備份檔 |
