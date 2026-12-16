@@ -131,6 +131,7 @@ for port in g.get_json("/grism/task/get_statistics_json")["statistics"]:
 | `/grism/set_time_zone` | POST | 設定 | 表單 `timezone` | 例如 `Asia/Taipei` |
 | `/grism/get_snmp_read_community` | GET | 檢視 | — | 純文字 |
 | `/grism/set_snmp_read_community` | POST | 設定 | 表單 `read_community`(英數字) | 也記在設備上,韌體更新後自動放回 |
+| `/grism/task/get_mib` | GET | 檢視 | — | 下載 MIB 檔 `PACKETX-MIB.txt`(SNMP 可查詢的項目與告警 trap 的定義),供網管系統匯入;GRISM 設備 pywww 1.50.60 / 1.48.67 起提供,GRISM-A agent 0.28.0 起提供(另可用 `name` 指定 PicOS 的 `pica_private_mib.txt`、`pica_private_trap_mib.txt`) |
 | `/grism/get_snmp_v3_users` | GET | 設定 | — | JSON:`users[]`(`name`、`access` ro/rw、`level` auth/priv、`auth` SHA/MD5、`priv` AES/DES/空字串、`auth_set`/`priv_set` 是否有密碼,不回傳密碼本身)、`auth_protocols`、`priv_protocols`、`max`、`min_password`、`kept` |
 | `/grism/set_snmp_v3_users` | POST | 設定 | JSON `{"users": [{name, access, level, auth, auth_pass, priv, priv_pass}]}`,整份清單取代設備上所有 v3 帳號,`access` 只接受 `ro`(SNMP 寫入功能已關閉,`rw` 回 400);密碼留空表示沿用該帳號目前的密碼(新帳號或改名必填),8–64 字元、不可含空白、引號、反斜線或 `#` | 400 附原因;成功時 SNMP 代理程式重新啟動,設定也記在設備上,韌體更新後自動放回 |
 | `/grism/task/set_service_state` | POST | 設定 | 表單 `name` `enable`(1/0)、選填 `restart`(1) | 立即啟動或停止服務:`sshd` `snmpd` `sub-snmpd` `lldpd` `grism_syslogd` `packetx_trap_dispatcher` `telnetd` `pyftpd` `pyhttpd`;`enable=1&restart=1` 時正在執行的服務會先停再啟動(讓它讀到新設定,例如 grism_syslogd 的埠與篩選器 ID),沒在執行就直接啟動 |
