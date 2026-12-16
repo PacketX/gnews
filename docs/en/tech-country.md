@@ -69,7 +69,25 @@ Measured on a G8S-MEC and a Q16 under all four settings, the boxes matched this 
   <configSet reboot="no"><args><countryLocalNetworks>203.0.113.0/24, 198.51.100.7</countryLocalNetworks></args></configSet>
   ```
   An empty element clears it.
-- Both settings appear in the raw configuration XML (`get_config_xml`) and are carried across a firmware update.
+- **The ports counted** (engines 2.11.58 / 2.9.72, Studio 2.442.0): "Traffic by country: the ports counted" on the same card, nothing selected for every port; see the next section. API:
+  ```xml
+  <configSet reboot="no"><args><countryPorts>P0,P2</countryPorts></args></configSet>
+  ```
+  An empty element is every port; a name the device has no port for is skipped, with a warning in the system log.
+- These settings all appear in the raw configuration XML (`get_config_xml`) and are carried across a firmware update.
+
+## Counting some ports only
+
+By default what comes in on every port is counted. The flow table keeps one entry for a connection whatever port its packets come in on, its counts being of all of them, so **the same traffic is counted once for every port it comes in on**: two mirrors of one link, or a chain that sends packets through a LOOP port for a second pass.
+
+With ports named in `countryPorts`:
+
+- only the packets and bytes that **came in on those ports** count; the same connection seen on another port adds nothing.
+- a connection none of whose packets came in there is left out altogether, the flow count included.
+- two named ports that see the same traffic still count it twice: name the one to go by.
+- an inline pair carries one direction on each port, so naming one of them gives that direction alone. Name both for both.
+- which end is local is decided as before, by the side of the port the first packet came in on, named or not.
+- the `country.iso_code` filter, the flow table and NetFlow are not affected.
 
 ## The JSON
 
@@ -83,6 +101,7 @@ Each entry of `country_counter[]` keeps the three fields it always had, `iso_cod
 | `in_flows` / `out_flows` | flows opened by the remote / the local end |
 | top-level `mode` | `both` or `remote` |
 | top-level `local` / `unknown` / `undirected` | each `{packets, bytes, flows}`, as above |
+| top-level `ports` | the ports counted, such as `["P0","P2"]`; an empty list for every port (engines 2.11.58 / 2.9.72; absent before) |
 
 The Studio's country page says which mode is in force; in the remote mode it adds the inbound, outbound and "flows in / out" columns, and "local to local" follows the countries when it is not zero. `unknown` and `undirected` are in the JSON only; the page does not list them, so as not to raise questions it cannot answer there.
 
@@ -90,4 +109,4 @@ The Studio's country page says which mode is in force; in the remote mode it add
 
 - The `country.iso_code` filter is as before: it matches when either end is in that country, this site's own public addresses included.
 - IPv6 flows get no country.
-- A change of side or list reloads the engine configuration and the counters start from zero; so does "clear counters". The country page's own Clear (`clear_country_counter` in the API, operator level) zeroes the country statistics alone; port, filter and flow counters stay.
+- A change of side, of the list or of the ports counted reloads the engine configuration and the counters start from zero; so does "clear counters". The country page's own Clear (`clear_country_counter` in the API, operator level) zeroes the country statistics alone; port, filter and flow counters stay.
