@@ -4,8 +4,8 @@ GRISM 韌體分成三個系列,各自發行、各自編號。依機型看對應�
 
 | 系列 | 版本 | 機型 | 最新版本 | 版本資訊 |
 |---|---|---|---|---|
-| ARM64 | 7.x | Q16、F3T1G4、T4G12、H1、HL1、H2 | 7.6.261210.1 | [ARM64 系列版本資訊](release-dpdk.md) |
-| MIPS64 | 6.x | G8S、G8、T12S、T20、F2T12、F4T4 及其 MEC 機型 | 6.6.261210.1 | [MIPS64 系列版本資訊](release-mips.md) |
+| ARM64 | 7.x | Q16、F3T1G4、T4G12、H1、HL1、H2 | 7.6.261217.1 | [ARM64 系列版本資訊](release-dpdk.md) |
+| MIPS64 | 6.x | G8S、G8、T12S、T20、F2T12、F4T4 及其 MEC 機型 | 6.6.261217.1 | [MIPS64 系列版本資訊](release-mips.md) |
 | GRISM-A | 6.1 | 白牌交換器(PicOS):AH6T48 等 x86 機型、AT4G24、AT4G48 | 6.1.261216.7 | [GRISM-A 系列版本資訊](release-grism-a.md) |
 
 ARM64 與 MIPS64 兩個系列的功能大致相同,同一天釋出的版本內容也相同,只有各自硬體相關的項目不同。版本號是 `<系列>.<年月日>.<當天第幾次建置>`;`etc/version` 與網頁的 get_version 顯示機器目前安裝的版本。

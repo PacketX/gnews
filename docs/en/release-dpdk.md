@@ -2,6 +2,22 @@
 
 The ARM64 models: Q16, F3T1G4, T4G12, H2. The MIPS64 models' notes are [here](/en/release-mips.md).
 
+## GRISM-7.6.261217.1
+\- function added \-
+- the device keeps the firmware it was updated with, and goes back to the earlier one from Settings → System → Firmware (from the next update after this one on)
+- the traffic by country can be limited to chosen ports, so that traffic seen on several ports is counted once
+- the MIB file can be downloaded from the SNMP settings
+- a port's own IP address can answer the UDP command port's (3090) alive check
+
+\- bug fixed \-
+- fix the GRISM part of SNMP possibly not answering any more after a slow answer
+- fix a port's traffic now and then showing an impossibly large figure
+- fix ARP and ICMP answers possibly going out wrong where a port has several pre-processing actions
+
+\- item changed \-
+- a new certificate and root certificate for the device's web pages; where a browser imported the old root, remove it and import the new one
+
+
 ## GRISM-7.6.261210.1
 \- function added \-
 - the chains tab gains a rules-table view in which the chains are edited as rule tables (in place of the ACL module's tab)

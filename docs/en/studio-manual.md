@@ -5,7 +5,7 @@ GRISM Studio is the web interface of the GRISM packet broker. Open it in a brows
 
 Enter the device's management IP in the browser; the factory default is `192.168.1.150`. The device redirects to `https://192.168.1.150/grism-studio/` by itself (HTTP is redirected to HTTPS too).
 
-This manual covers GRISM Studio 2.388 (firmware 6.6.261210.1 / 7.6.261210.1). The screens are Studio 2.303 to 2.388 on a T12S-MEC and a Q8, in English; other models differ in their port count and settings sections.
+This manual covers GRISM Studio 2.445 (firmware 6.6.261217.1 / 7.6.261217.1). The screens are Studio 2.303 to 2.388 on a T12S-MEC and a Q8, in English; other models differ in their port count and settings sections.
 
 ---
 
@@ -501,7 +501,7 @@ The settings page has several sections (switched at the top); models differ a li
 | **Alerts** | alert rules and thresholds, SNMP trap targets, e-mail |
 | **Backup and restore** | download a backup, restore from file, factory reset |
 | **Modules** | putting the MEC module on and taking it off (see 3.7 and chapter 4) |
-| **Firmware** | current version, upload firmware, online update |
+| **Firmware** | current version, upload firmware, online update, **going back to the earlier version**: the device keeps the firmware of its last two updates and switches back to the earlier one, settings and accounts kept; it reboots (6.x) or restarts its services (7.x) |
 | **Raw configuration** | edit the device's XML configuration directly |
 
 Each section is written to the device only after "apply" and a confirmation.
@@ -549,7 +549,7 @@ The "E-mail" card mails the same alerts: the SMTP server, the encryption (STARTT
 
 **Firewall syslog block (grism_syslogd)**: takes a FortiGate's syslog and puts the connections the firewall denied (TCP / UDP / SCTP over IPv4) into a chosen filter's live 5-tuple table for a few seconds, so a chain can drop or divert them in both directions meanwhile. The card sets the enable, the UDP port, the filter id and the hold time; the filter must be in run.xml with a `tuple5_live_hashtable_size` attribute (the card flags a filter the engine does not run). With it on, Traffic gets a "Blocked" tab.
 
-**SNMP**: the v1/v2c read community and the **SNMPv3 users** (SHA / MD5 authentication, AES / DES privacy, and the least security each user requires). Every user is read-only: **SNMP write is off**. The factory users have the same passwords on every device, so set your own where an untrusted network can reach it; these settings survive a firmware update.
+**SNMP**: the v1/v2c read community and the **SNMPv3 users** (SHA / MD5 authentication, AES / DES privacy, and the least security each user requires). Every user is read-only: **SNMP write is off**. The factory users have the same passwords on every device, so set your own where an untrusted network can reach it; these settings survive a firmware update. The same card hands out GRISM's **MIB file** for a network management system.
 
 > ⚠️ **Switch interfaces**: every write restarts the switch service, during which **every port is down for about 20 seconds**. If the service stops on its own you see sixteen dark ports with the packet engine itself fine — the same card's restart brings it back.
 

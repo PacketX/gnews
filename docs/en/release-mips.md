@@ -2,6 +2,19 @@
 
 The MIPS64 models: G8S, G8, T12S, T20, F2T12, F4T4 and their MEC variants. The ARM64 models' notes are [here](/en/release-dpdk.md).
 
+## GRISM-6.6.261217.1
+\- function added \-
+- the device keeps the firmware it was updated with, and goes back to the earlier one from Settings → System → Firmware (from the next update after this one on)
+- the traffic by country can be limited to chosen ports, so that traffic seen on several ports is counted once
+- the MIB file can be downloaded from the SNMP settings
+
+\- bug fixed \-
+- fix the GRISM part of SNMP possibly not answering any more after a slow answer
+
+\- item changed \-
+- a new certificate and root certificate for the device's web pages; where a browser imported the old root, remove it and import the new one
+
+
 ## GRISM-6.6.261210.1
 \- function added \-
 - the chains tab gains a rules-table view in which the chains are edited as rule tables (in place of the ACL module's tab)
