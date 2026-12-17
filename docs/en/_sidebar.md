@@ -5,6 +5,7 @@
   - [Release Note](/en/)
     - [ARM64 line (7.x)](/en/release-dpdk.md)
     - [MIPS64 line (6.x)](/en/release-mips.md)
+    - [GRISM-A line (6.1)](/en/release-grism-a.md)
 - Tech notes
   - [JA4 fingerprints: computing, checking, and what went wrong](/en/tech-ja4.md)
   - [strtok on many cores](/en/tech-strtok.md)

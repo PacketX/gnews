@@ -1,0 +1,38 @@
+# GRISM-A line (6.1) release notes
+
+GRISM-A is the packet broker on white-box switches (PicOS): the x86 models (such as AH6T48) and the ARM ones (AS4610: AT4G24, AT4G48). The releases before 6.1 are 5.x. The other lines: [ARM64](/en/release-dpdk.md), [MIPS64](/en/release-mips.md).
+
+## GRISM-A-6.1.261216.7
+\- function added \-
+- a new web interface, GRISM-A Studio, that works the way GRISM Studio does
+- packet handling: rules, filters, outputs and macros edited as tables, checked and compared before they are committed
+- a change touches only the rules that differ, traffic of the others goes on; with a time limit it goes back by itself unless confirmed
+- every change is kept, to compare and go back to; configurations can be saved, edited, exported and imported
+- alerts: rules, acknowledgement, and SNMP traps, e-mail and webhooks
+- automatic actions: a link down, traffic or a power supply puts a configuration in place or sends syslog
+- the ICMP check takes several targets, each behind a port of its own
+- optics, CPU, memory, fans, power supplies and the chip's flow table use are shown
+- four account levels (view, operator, config, admin) and API tokens
+- managed from GRISM Manager, with firmware updates and backups
+- firmware update, going back to the earlier version, restart and shut-down from the page, and the SNMP MIB files as a download
+
+\- item changed \-
+- the existing web API (RestAPI) and XML configurations go on working
+- SSH is OpenSSH 10.6, the encryption library OpenSSL 3.5
+- every switch has a web certificate of its own
+
+\- how to update \-
+
+| running | switch | file | how |
+|---|---|---|---|
+| 5.x | x86 (PicOS 4.x) | `amd64/grism-a-from-go-6.1.261216.7-amd64.tar.gz` | the firmware upgrade of its own web page; it restarts twice by itself |
+| 5.x | AS4610 (AT4G24, AT4G48) | `arm/grism-a-from-go-6.1.261216.7-armel.tar.gz` | the firmware upgrade of its own web page; it restarts twice by itself |
+| 6.1 | x86 (PicOS 4.x) | `amd64/grism-a-agent-6.1.261216.7-amd64.tgz` | System → Settings → Firmware, or GRISM Manager |
+| 6.1 | AS4610 (AT4G24, AT4G48) | `arm/grism-a-agent-6.1.261216.7-armel.tgz` | System → Settings → Firmware, or GRISM Manager |
+
+\- please note \-
+- the update keeps the rules, the accounts and the SNMP, NTP and TACACS+ settings; on a switch the package cannot run on, nothing is changed.
+- on a new switch install 5.x first, then update to 6.1.
+- a 5.x upgrade file uploaded to the firmware page goes back to 5.x.
+- the web page's certificate changes with the update; the browser asks once more.
+
