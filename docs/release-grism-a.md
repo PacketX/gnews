@@ -1,8 +1,8 @@
 # GRISM-A 系列(6.1)版本資訊
 
-GRISM-A 是白牌交換器(PicOS)上的封包代理:x86 機型(例如 AH6T48)與 ARM 機型(AS4610:AT4G24、AT4G48)。6.1 之前的版本為 5.x。其他系列的版本資訊:[ARM64 系列](release-dpdk.md)、[MIPS64 系列](release-mips.md)。
+GRISM-A 是白牌交換器(PicOS)上的封包代理:x86 機型(例如 AF6T48、AH6T48)與 ARM 機型(AS4610:AT4G24、AT4G48)。6.1 之前的版本為 5.x。其他系列的版本資訊:[ARM64 系列](release-dpdk.md)、[MIPS64 系列](release-mips.md)。
 
-## GRISM-A-6.1.261216.7
+## GRISM-A-6.1.261217.2
 \- 新增功能 \-
 - 全新的網頁介面 GRISM-A Studio,操作方式與 GRISM Studio 一致
 - 封包處理:以規則表編輯規則、篩選器、輸出與巨集,提交前先檢查並顯示差異
@@ -25,12 +25,13 @@ GRISM-A 是白牌交換器(PicOS)上的封包代理:x86 機型(例如 AH6T48)與
 
 | 目前版本 | 交換器 | 檔案 | 更新方式 |
 |---|---|---|---|
-| 5.x | x86(PicOS 4.x) | `amd64/grism-a-from-go-6.1.261216.7-amd64.tar.gz` | 在原本的網頁更新韌體,會自動重開機兩次 |
-| 5.x | AS4610(AT4G24、AT4G48) | `arm/grism-a-from-go-6.1.261216.7-armel.tar.gz` | 在原本的網頁更新韌體,會自動重開機兩次 |
-| 6.1 | x86(PicOS 4.x) | `amd64/grism-a-agent-6.1.261216.7-amd64.tgz` | 系統 → 設定 → 韌體更新,或 GRISM Manager |
-| 6.1 | AS4610(AT4G24、AT4G48) | `arm/grism-a-agent-6.1.261216.7-armel.tgz` | 系統 → 設定 → 韌體更新,或 GRISM Manager |
+| 5.x | x86(PicOS 2.11、4.x) | `amd64/grism-a-from-go-6.1.261217.2-amd64.tar.gz` | 在原本的網頁更新韌體,會自動重開機兩次 |
+| 5.x | AS4610(AT4G24、AT4G48) | `arm/grism-a-from-go-6.1.261217.2-armel.tar.gz` | 在原本的網頁更新韌體,會自動重開機兩次 |
+| 6.1 | x86(PicOS 2.11、4.x) | `amd64/grism-a-agent-6.1.261217.2-amd64.tgz` | 系統 → 設定 → 韌體更新,或 GRISM Manager |
+| 6.1 | AS4610(AT4G24、AT4G48) | `arm/grism-a-agent-6.1.261217.2-armel.tgz` | 系統 → 設定 → 韌體更新,或 GRISM Manager |
 
 \- 注意事項 \-
+- x86 的同一個檔案新舊版 PicOS(2.11 與 4.x)都能使用,不需分開下載。
 - 更新會保留規則、帳號、SNMP、NTP 與 TACACS+ 等設定;套件無法在該交換器執行時不會更新,維持原本版本。
 - 全新的交換器請先安裝 5.x,再更新到 6.1。
 - 需要時可在韌體更新頁上傳 5.x 的升級檔回到 5.x。

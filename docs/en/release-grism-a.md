@@ -1,8 +1,8 @@
 # GRISM-A line (6.1) release notes
 
-GRISM-A is the packet broker on white-box switches (PicOS): the x86 models (such as AH6T48) and the ARM ones (AS4610: AT4G24, AT4G48). The releases before 6.1 are 5.x. The other lines: [ARM64](/en/release-dpdk.md), [MIPS64](/en/release-mips.md).
+GRISM-A is the packet broker on white-box switches (PicOS): the x86 models (such as AF6T48, AH6T48) and the ARM ones (AS4610: AT4G24, AT4G48). The releases before 6.1 are 5.x. The other lines: [ARM64](/en/release-dpdk.md), [MIPS64](/en/release-mips.md).
 
-## GRISM-A-6.1.261216.7
+## GRISM-A-6.1.261217.2
 \- function added \-
 - a new web interface, GRISM-A Studio, that works the way GRISM Studio does
 - packet handling: rules, filters, outputs and macros edited as tables, checked and compared before they are committed
@@ -25,12 +25,13 @@ GRISM-A is the packet broker on white-box switches (PicOS): the x86 models (such
 
 | running | switch | file | how |
 |---|---|---|---|
-| 5.x | x86 (PicOS 4.x) | `amd64/grism-a-from-go-6.1.261216.7-amd64.tar.gz` | the firmware upgrade of its own web page; it restarts twice by itself |
-| 5.x | AS4610 (AT4G24, AT4G48) | `arm/grism-a-from-go-6.1.261216.7-armel.tar.gz` | the firmware upgrade of its own web page; it restarts twice by itself |
-| 6.1 | x86 (PicOS 4.x) | `amd64/grism-a-agent-6.1.261216.7-amd64.tgz` | System → Settings → Firmware, or GRISM Manager |
-| 6.1 | AS4610 (AT4G24, AT4G48) | `arm/grism-a-agent-6.1.261216.7-armel.tgz` | System → Settings → Firmware, or GRISM Manager |
+| 5.x | x86 (PicOS 2.11, 4.x) | `amd64/grism-a-from-go-6.1.261217.2-amd64.tar.gz` | the firmware upgrade of its own web page; it restarts twice by itself |
+| 5.x | AS4610 (AT4G24, AT4G48) | `arm/grism-a-from-go-6.1.261217.2-armel.tar.gz` | the firmware upgrade of its own web page; it restarts twice by itself |
+| 6.1 | x86 (PicOS 2.11, 4.x) | `amd64/grism-a-agent-6.1.261217.2-amd64.tgz` | System → Settings → Firmware, or GRISM Manager |
+| 6.1 | AS4610 (AT4G24, AT4G48) | `arm/grism-a-agent-6.1.261217.2-armel.tgz` | System → Settings → Firmware, or GRISM Manager |
 
 \- please note \-
+- the x86 files are the same for an older and a newer PicOS (2.11 and 4.x).
 - the update keeps the rules, the accounts and the SNMP, NTP and TACACS+ settings; on a switch the package cannot run on, nothing is changed.
 - on a new switch install 5.x first, then update to 6.1.
 - a 5.x upgrade file uploaded to the firmware page goes back to 5.x.
