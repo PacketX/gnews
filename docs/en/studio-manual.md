@@ -5,7 +5,7 @@ GRISM Studio is the web interface of the GRISM packet broker. Open it in a brows
 
 Enter the device's management IP in the browser; the factory default is `192.168.1.150`. The device redirects to `https://192.168.1.150/grism-studio/` by itself (HTTP is redirected to HTTPS too).
 
-This manual covers GRISM Studio 2.445 (firmware 6.6.261217.1 / 7.6.261217.1). The screens are Studio 2.303 to 2.388 on a T12S-MEC and a Q8, in English; other models differ in their port count and settings sections.
+This manual covers GRISM Studio 2.446 (firmware 6.6.261220.1 / 7.6.261220.1). The screens are Studio 2.303 to 2.388 on a T12S-MEC and a Q8, in English; other models differ in their port count and settings sections.
 
 ---
 
@@ -441,7 +441,7 @@ Needs a session. Every tab has an auto-refresh interval (10 s by default).
 
 | Tab | Content |
 |---|---|
-| **Interfaces** | each port's link, rate, packets, bytes, errors, drops; disabled ports are greyed, virtual and physical ports listed together |
+| **Interfaces** | each port's link, rate, packets, bytes, errors, drops; disabled ports are greyed, virtual and physical ports listed together. On models with a switch (Q16, Q8) a V port the engine sends to while the switch's port has no link is tagged "not sent": the output columns count what the engine sent, and none of it left the device |
 | **Sessions** | the IPv4 / IPv6 session tables: totals, live count, NetFlow records, protocol and port distribution |
 | **Services** | services recognised by port. Click a row for the hosts behind it (top 100 by traffic), public and private apart |
 | **Countries** | packets, bytes, flows and share per country. By default each flow counts under the country of both its ends; give the ports a side (Settings › Interfaces) or list the local networks (Settings › Packet handling › Flow tracking) and it counts the remote end alone, inbound and outbound apart, with "local to local" listed beside. The same card takes the ports to count (none selected is every port). The rules are in [Traffic by country](/en/tech-country.md) |

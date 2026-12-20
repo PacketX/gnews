@@ -2,6 +2,11 @@
 
 The MIPS64 models: G8S, G8, T12S, T20, F2T12, F4T4 and their MEC variants. The ARM64 models' notes are [here](/en/release-dpdk.md).
 
+## GRISM-6.6.261220.1
+\- bug fixed \-
+- fix the direction of some connections possibly being the wrong way round in NetFlow and the connection statistics
+
+
 ## GRISM-6.6.261217.1
 \- function added \-
 - the device keeps the firmware it was updated with, and goes back to the earlier one from Settings → System → Firmware (from the next update after this one on)

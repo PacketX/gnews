@@ -2,6 +2,21 @@
 
 The ARM64 models: Q16, F3T1G4, T4G12, H2. The MIPS64 models' notes are [here](/en/release-mips.md).
 
+## GRISM-7.6.261220.1
+\- function added \-
+- the traffic page marks a V port that traffic is sent to while its switch port has no link
+
+\- bug fixed \-
+- fix the direction of some connections possibly being the wrong way round in NetFlow and the connection statistics
+- fix some ports sending nothing after a V port's speed was changed, until a reboot
+- fix the firewall syslog block (grism_syslogd) not starting by itself after a reboot
+- fix NetFlow of a LOOP port counting packets twice and leaving one direction out
+- fix the packet engine possibly restarting with several traffic generators or replays at once
+
+\- item changed \-
+- a LOOP port's connections are kept apart from the other ports': a chain on a LOOP port no longer reuses their connection results, as on the MIPS models
+
+
 ## GRISM-7.6.261217.1
 \- function added \-
 - the device keeps the firmware it was updated with, and goes back to the earlier one from Settings → System → Firmware (from the next update after this one on)
