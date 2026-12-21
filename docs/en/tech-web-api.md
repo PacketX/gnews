@@ -157,6 +157,14 @@ A GET with nothing in its "Parameters" column takes none. "MIPS only" is the 6.6
 | `/grism/task/set_xml_description` | POST | operator | form `name` `description` | change its description |
 | `/grism/task/del_xml` | POST | operator | form `name` | delete it |
 
+**A submit is checked for the filters its chains name** (since pywww 1.50.63 / 1.48.71). At every load the engine reads run1.xml … run15.xml, then run.xml, then whatever `submit_instant` added, each file top down, and a chain finds only the filters already read. When it does not find one, the engine stops reading at that chain: the chains and files after it are not loaded, and the configuration that ran before is already freed. So a chain may name only:
+
+- a filter defined above it in the same file;
+- a filter of a file read before it;
+- a filter of a later list file that goes in as a GDP list (`tryRunXmltoGdp` on, a file of GDP-kind filters alone). A list over 8 MB is taken for one without being checked.
+
+`submitxml` (form and streamed) and `submit_instant` answer **400** to any other reference, one piece per problem joined by `; `, such as `chain 1 (P6): refers to a filter that is not defined: F9`; nothing is written and nothing is reloaded. `validate` reports the same problems. An older pywww does not check.
+
 ### Traffic statistics and counters
 
 | Call | Method | Level | Parameters | What it does |

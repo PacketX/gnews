@@ -157,6 +157,14 @@ for port in g.get_json("/grism/task/get_statistics_json")["statistics"]:
 | `/grism/task/set_xml_description` | POST | 操作 | 表單 `name` `description` | 修改說明 |
 | `/grism/task/del_xml` | POST | 操作 | 表單 `name` | 刪除 |
 
+**送出前會先檢查鏈結引用的篩選器**(pywww 1.50.63 / 1.48.71 起)。引擎每次載入依序讀 run1.xml … run15.xml、run.xml,最後才是 `submit_instant` 額外載入的設定,每個檔案由上往下讀,鏈結只找得到已經讀過的篩選器;找不到時,引擎會在那條鏈結停止讀取,之後的鏈結和檔案都不會載入,原本的設定也已經釋放掉。所以一條鏈結只能引用:
+
+- 同一個檔案裡寫在它上方的篩選器;
+- 載入順序在它之前的檔案裡的篩選器;
+- 順序在後、但以 GDP 清單載入的清單檔裡的篩選器(`tryRunXmltoGdp` 開啟,檔案只含 GDP 種類的篩選器)。超過 8 MB 的清單不逐一檢查,視為 GDP 清單。
+
+`submitxml`(表單與串流)和 `submit_instant` 遇到其他引用一律回 **400**,每個問題一段、以 `; ` 分隔,例如 `chain 1 (P6): refers to a filter that is not defined: F9`;檔案不會寫入,設定也不會重新載入。`validate` 回報同樣的問題。較舊的 pywww 不做這項檢查。
+
 ### 流量統計與計數器
 
 | 端點 | 方法 | 等級 | 參數 | 說明 |
