@@ -7,7 +7,7 @@ The "Traffic › Countries" page (`get_country_counter` in the API) adds traffic
 - **The unit is a flow**, not a packet. A flow is counted when it leaves the flow table: idle timeout (30 s by default), active timeout (7200 s), 5 s after a TCP FIN/RST, or when the counters are cleared. The page therefore lags the traffic by one timeout.
 - Each of a flow's two addresses is looked up once in the DB-IP country database (`dbip-country-YYYY-MM.mmdb`, replaceable under Settings › Services), giving a two-letter country or "not found". Private addresses, TEST-NET and unallocated space are not found. A new database needs no engine restart: after the upload the engine reloads its configuration once and opens it (a second or two without forwarding; an instant config is cleared). Flows already open keep the country they were given; new ones use the new database.
 - A flow's packets and bytes are **both directions summed**. The flow's **first packet** sets its source → destination direction, and the port it arrived on is remembered.
-- IPv4 only. Flow tracking (`flow`) and `mmdb_country_counter` must be on and the database loaded.
+- IPv4 and IPv6 flows are both counted (IPv6 from engines 2.11.63 / 2.9.78; IPv4 only before), by the same rules and into the same table. Flow tracking (`flow` for IPv4, `flowv6` for IPv6) and `mmdb_country_counter` must be on and the database loaded.
 
 ## Mode one: both (the default)
 
@@ -24,7 +24,7 @@ So a flow between two countries appears under both, the countries' sum can appro
 
 It is on as soon as **any port** has a side (`side` = `wan` or `lan`) or `countryLocalNetworks` is not empty. Each flow is decided in this order:
 
-1. Is each end local? An address inside one of the `countryLocalNetworks` networks, or a private one (10/8, 172.16/12, 192.168/16, 100.64/10, 169.254/16, 127/8), is local.
+1. Is each end local? An address inside one of the `countryLocalNetworks` networks, or a private one (10/8, 172.16/12, 192.168/16, 100.64/10, 169.254/16, 127/8; for IPv6 fc00::/7, fe80::/10, ::1 and multicast that stays in the site, such as ff02::), is local.
 2. Both ends local: the whole flow goes to **local**, no country.
 3. Exactly one end local: the other end is the remote end.
 4. Neither end local: the side of the port the **first packet arrived on** decides. `wan` makes the source the remote end (the remote opened the flow); `lan` makes the destination the remote end (opened locally).
@@ -34,6 +34,7 @@ It is on as soon as **any port** has a side (`side` = `wan` or `lan`) or `countr
 Two things easily confused:
 
 - `in` / `out` is the **direction of the traffic**; `in_flows` / `out_flows` is **who opened the flow**. A local user downloading a file is one `out_flows` with a large `in_bytes`.
+- Inside hosts usually have public IPv6 addresses, with no private range to tell them by as in IPv4. To tell inbound from outbound, put the site's IPv6 network in the list or give the ports a side; otherwise an IPv6 flow between two public addresses ends up in undirected.
 - The list wins over the port side, and a private address is local whatever port it came in on.
 
 ### A public address on the LAN side
@@ -64,9 +65,9 @@ Measured on a G8S-MEC and a Q16 under all four settings, the boxes matched this 
   </configSet>
   ```
   `<side></side>` takes it away.
-- **Local networks**: the "Local networks" field of the Flow tracking card under Settings › Packet handling: IPv4 addresses or networks, separated by spaces, commas or semicolons; an entry that does not parse is skipped. In the API:
+- **Local networks**: the "Local networks" field of the Flow tracking card under Settings › Packet handling: IPv4 or IPv6 addresses or networks (IPv6 needs engine 2.11.63 / 2.9.78; an older one skips such an entry), separated by spaces, commas or semicolons; an entry that does not parse is skipped. In the API:
   ```xml
-  <configSet reboot="no"><args><countryLocalNetworks>203.0.113.0/24, 198.51.100.7</countryLocalNetworks></args></configSet>
+  <configSet reboot="no"><args><countryLocalNetworks>203.0.113.0/24, 198.51.100.7, 2001:db8::/32</countryLocalNetworks></args></configSet>
   ```
   An empty element clears it.
 - **The ports counted** (engines 2.11.58 / 2.9.72, Studio 2.442.0): "Traffic by country: the ports counted" on the same card, nothing selected for every port; see the next section. API:
@@ -102,6 +103,7 @@ Each entry of `country_counter[]` keeps the three fields it always had, `iso_cod
 | top-level `mode` | `both` or `remote` |
 | top-level `local` / `unknown` / `undirected` | each `{packets, bytes, flows}`, as above |
 | top-level `ports` | the ports counted, such as `["P0","P2"]`; an empty list for every port (engines 2.11.58 / 2.9.72; absent before) |
+| top-level `ipv6` | `true`: IPv6 flows are counted too (a field since engines 2.11.63 / 2.9.78) |
 
 The Studio's country page says which mode is in force; in the remote mode it adds the inbound, outbound and "flows in / out" columns, and "local to local" follows the countries when it is not zero. `unknown` and `undirected` are in the JSON only; the page does not list them, so as not to raise questions it cannot answer there.
 
@@ -109,5 +111,5 @@ The Studio's country page says which mode is in force; in the remote mode it add
 
 - The `country.iso_code` filter is as before: it matches when either end is in that country, this site's own public addresses included.
 - Country lists update live (engines 2.11.60 / 2.9.75): a `runN.xml` holding only `country.iso_code ==` filters, every value exactly two letters (`US`, upper case like the database), loads live like the IP and domain lists, with no full reload; anything else reloads the whole configuration as before. A flow's countries are looked up when it starts, so a flow that started while no country filter was loaded is matched only once it ends and a new one starts.
-- IPv6 flows get no country.
+- The `country.iso_code` filter compares IPv6 flows too from engines 2.11.63 / 2.9.78, with `flowv6` on. In earlier versions an IPv6 packet never matched `==` and always matched `!=`; after the update, existing country rules start to act on IPv6 traffic, so check rules such as "drop what is not from country X" or "block country Y" before updating.
 - A change of side, of the list or of the ports counted reloads the engine configuration and the counters start from zero; so does "clear counters". The country page's own Clear (`clear_country_counter` in the API, operator level) zeroes the country statistics alone; port, filter and flow counters stay.
