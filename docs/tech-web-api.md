@@ -173,7 +173,7 @@ for port in g.get_json("/grism/task/get_statistics_json")["statistics"]:
 | `/grism/task/get_lite_statistics_json` | GET | 檢視 ※ | — | 只有每埠統計,較輕量,適合高頻輪詢 |
 | `/grism/task/get_filter_counter` | GET | 檢視 | — | 每個篩選器的 `try_count`、`matched_count`、`matched_per_second` |
 | `/grism/task/get_tuple5live` | GET | 檢視 | — | 每個帶 `tuple5_live_hashtable_size` 屬性的篩選器目前 live 5-tuple 表裡的連線:`tuple5live[].filter_id`、表的 `size`(格數)、`used`(未到期的筆數)、`replaced`(表滿時以推送取代最快到期那筆的累計次數;引擎 2.11.52 / 2.9.62 起,之前的引擎表滿時拒絕推送)、`replaced_ago`(距上次取代的秒數,-1 表示沒發生過)與 `tuple5[]`,每筆 `[來源 IP, 來源埠, 目的 IP, 目的埠, 協定號, 剩餘秒數]`;grism_syslogd 把防火牆封鎖的連線推進這裡,Studio 流量統計 › 封鎖連線 分頁在服務啟用時顯示它(每頁 20 筆、可搜尋) |
-| `/grism/task/get_country_counter` | GET | 檢視 | — | 依國家的流量計數。`country_counter[]` 每筆一直都有 `iso_code`、`packets`、`bytes`(該國出現過的每條連線雙向合計);引擎 2.11.44 / 2.9.47 起另有 `flows`、`in_packets`/`in_bytes`/`out_packets`/`out_bytes`(in = 遠端送往本地)、`in_flows`/`out_flows`(遠端 / 本地發起),頂層多了 `mode`(`both`:兩端各計一次,預設;`remote`:只計遠端那一端,任一埠設了 `side` 或 `args.countryLocalNetworks` 有值時)與 `local`、`unknown`、`undirected` 三個 `{packets, bytes, flows}`;引擎 2.11.58 / 2.9.72 起再加 `ports`,列出 `args.countryPorts` 指定要統計的埠,空陣列是全部。舊欄位意義不變,舊程式照讀 |
+| `/grism/task/get_country_counter` | GET | 檢視 | — | 依國家的流量計數。`country_counter[]` 每筆一直都有 `iso_code`、`packets`、`bytes`(該國出現過的每條連線雙向合計);引擎 2.11.44 / 2.9.47 起另有 `flows`、`in_packets`/`in_bytes`/`out_packets`/`out_bytes`(in = 遠端送往本地)、`in_flows`/`out_flows`(遠端 / 本地發起),頂層多了 `mode`(`both`:兩端各計一次,預設;`remote`:只計遠端那一端,任一埠設了 `side` 或 `args.countryLocalNetworks` 有值時)與 `local`、`unknown`、`undirected` 三個 `{packets, bytes, flows}`;引擎 2.11.58 / 2.9.72 起再加 `ports`,列出 `args.countryPorts` 指定要統計的埠,空陣列是全部;引擎 2.11.63 / 2.9.78 起 IPv6 連線也統計,頂層多一個 `ipv6: true`。舊欄位意義不變,舊程式照讀 |
 | `/grism/task/get_flow_service` | GET | 檢視 | — | 依服務分組的流量 |
 | `/grism/task/get_flow_table` | GET | 檢視 | — | 流量表內容 |
 | `/grism/task/clear_counters` | GET | 操作 | — | 清除所有計數器 |
@@ -338,7 +338,7 @@ g.post_form("/grism/task/submit_config",
 
 多數項目立即生效;會改變記憶體配置的項目(例如各種表的大小)要重開機才會正確生效,請把 `reboot` 設成 `yes` 或隨後呼叫 `reboot`。
 
-埠的屬性走 `<interfaces><ports><find name="P0">…</find></ports></interfaces>`,可改 `description`、`enable`,以及(引擎 2.11.44 / 2.9.47 起)`side`:`wan`、`lan` 或空白,是國別統計判斷連線內外的依據,改了會重新載入引擎設定。本地網段是 `<args><countryLocalNetworks>10.0.0.0/8, 203.0.113.0/24</countryLocalNetworks></args>`,空元素表示清除。
+埠的屬性走 `<interfaces><ports><find name="P0">…</find></ports></interfaces>`,可改 `description`、`enable`,以及(引擎 2.11.44 / 2.9.47 起)`side`:`wan`、`lan` 或空白,是國別統計判斷連線內外的依據,改了會重新載入引擎設定。本地網段是 `<args><countryLocalNetworks>10.0.0.0/8, 203.0.113.0/24</countryLocalNetworks></args>`,空元素表示清除;引擎 2.11.63 / 2.9.78 起也接受 IPv6 位址與網段。
 
 ### 用權杖改設定:先驗證、推演,再確認式提交
 

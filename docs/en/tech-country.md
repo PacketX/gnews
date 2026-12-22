@@ -65,7 +65,7 @@ Measured on a G8S-MEC and a Q16 under all four settings, the boxes matched this 
   </configSet>
   ```
   `<side></side>` takes it away.
-- **Local networks**: the "Local networks" field of the Flow tracking card under Settings › Packet handling: IPv4 or IPv6 addresses or networks (IPv6 needs engine 2.11.63 / 2.9.78; an older one skips such an entry), separated by spaces, commas or semicolons; an entry that does not parse is skipped. In the API:
+- **Local networks**: the "Local networks" field of the Flow tracking card under Settings › Packet handling: IPv4 or IPv6 addresses or networks (IPv6 needs engine 2.11.63 / 2.9.78; an older one skips such an entry), separated by spaces, commas or semicolons; an entry that does not parse is skipped. IPv4 and IPv6 share one mode: a list of IPv6 networks alone puts the IPv4 flows in the remote mode too, so name the IPv4 networks as well. In the API:
   ```xml
   <configSet reboot="no"><args><countryLocalNetworks>203.0.113.0/24, 198.51.100.7, 2001:db8::/32</countryLocalNetworks></args></configSet>
   ```
@@ -112,4 +112,5 @@ The Studio's country page says which mode is in force; in the remote mode it add
 - The `country.iso_code` filter is as before: it matches when either end is in that country, this site's own public addresses included.
 - Country lists update live (engines 2.11.60 / 2.9.75): a `runN.xml` holding only `country.iso_code ==` filters, every value exactly two letters (`US`, upper case like the database), loads live like the IP and domain lists, with no full reload; anything else reloads the whole configuration as before. A flow's countries are looked up when it starts, so a flow that started while no country filter was loaded is matched only once it ends and a new one starts.
 - The `country.iso_code` filter compares IPv6 flows too from engines 2.11.63 / 2.9.78, with `flowv6` on. In earlier versions an IPv6 packet never matched `==` and always matched `!=`; after the update, existing country rules start to act on IPv6 traffic, so check rules such as "drop what is not from country X" or "block country Y" before updating.
+- The `filter` of a NetFlow target or a flow syslog target takes a country filter too from engines 2.11.64 / 2.9.79, to send only the flows of one country (or all but those), IPv4 and IPv6 alike. In earlier versions `==` there sent nothing and `!=` sent everything.
 - A change of side, of the list or of the ports counted reloads the engine configuration and the counters start from zero; so does "clear counters". The country page's own Clear (`clear_country_counter` in the API, operator level) zeroes the country statistics alone; port, filter and flow counters stay.
