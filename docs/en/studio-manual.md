@@ -167,6 +167,8 @@ Pick a filter on the left, edit its conditions on the right.
 
 Conditions form a tree: `and` (all), `or` (any), `not`. Each condition is a field, a relation and a value, such as "`vlan.id` == `921`".
 
+Each condition has an optional **id** field on its right: the condition's own number (`<find id="…">`), digits only. A matched-packet syslog target with `find_id` on (and the DNS log) names the condition that matched by it; left empty, nothing is named. The ids a list file already carries stay through editing and submitting in the Studio.
+
 The fields cover L2 to L7 (MAC, VLAN, IP, ports, TCP flags, TLS/JA4, DNS, GTP, HTTP, the MEC cell, …). **The field list is the firmware's** — a name the firmware does not know is silently ignored, so pick from the list rather than typing an unlisted name.
 
 Deleting a filter selects the **next** one (not the first). Inputs, outputs, actions and chains behave the same.
