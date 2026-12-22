@@ -1,7 +1,7 @@
 <!-- docs/en/_sidebar.md -->
 - Getting started
-  - [Grism Studio](https://packetx.github.io/grism-studio/) 
-  - [Studio Manual](/en/studio-manual.md)
+  - [Grism Studio Demo](https://packetx.github.io/grism-studio/) 
+  - [GRISM Studio Manual](/en/studio-manual.md)
   - [Release Note](/en/)
     - [ARM64 line (7.x)](/en/release-dpdk.md)
     - [MIPS64 line (6.x)](/en/release-mips.md)
