@@ -2,6 +2,7 @@
 - 開始使用
   - [Grism Studio Demo](https://packetx.github.io/grism-studio/) 
   - [GRISM Studio 操作手冊](studio-manual.md)
+  - [GRISM-A Studio 操作手冊](grisma-manual.md)
   - [版本資訊](/)
     - [ARM64 系列(7.x)](release-dpdk.md)
     - [MIPS64 系列(6.x)](release-mips.md)

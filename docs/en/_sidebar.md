@@ -2,6 +2,7 @@
 - Getting started
   - [Grism Studio Demo](https://packetx.github.io/grism-studio/) 
   - [GRISM Studio Manual](/en/studio-manual.md)
+  - [GRISM-A Studio Manual](/en/grisma-manual.md)
   - [Release Note](/en/)
     - [ARM64 line (7.x)](/en/release-dpdk.md)
     - [MIPS64 line (6.x)](/en/release-mips.md)
