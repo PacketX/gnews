@@ -161,7 +161,7 @@ for port in g.get_json("/grism/task/get_statistics_json")["statistics"]:
 
 - 同一個檔案裡寫在它上方的篩選器;
 - 載入順序在它之前的檔案裡的篩選器;
-- 順序在後、但以 GDP 清單載入的清單檔裡的篩選器(`tryRunXmltoGdp` 開啟,檔案只含 GDP 種類的篩選器)。超過 8 MB 的清單不逐一檢查,視為 GDP 清單。
+- 順序在後、但以 GDP 清單載入的清單檔裡的篩選器(`tryRunXmltoGdp` 開啟,檔案只含 GDP 種類的篩選器;`country.iso_code` 清單要引擎 2.11.60 / 2.9.75 以上才算,pywww 1.50.66 / 1.48.74 會問引擎版本)。超過 8 MB 的清單不逐一檢查,視為 GDP 清單。
 
 `submitxml`(表單與串流)和 `submit_instant` 遇到其他引用一律回 **400**,每個問題一段、以 `; ` 分隔,例如 `chain 1 (P6): refers to a filter that is not defined: F9`;檔案不會寫入,設定也不會重新載入。`validate` 回報同樣的問題。較舊的 pywww 不做這項檢查。
 

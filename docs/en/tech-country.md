@@ -108,5 +108,6 @@ The Studio's country page says which mode is in force; in the remote mode it add
 ## What the mode does not change
 
 - The `country.iso_code` filter is as before: it matches when either end is in that country, this site's own public addresses included.
+- Country lists update live (engines 2.11.60 / 2.9.75): a `runN.xml` holding only `country.iso_code ==` filters, every value exactly two letters (`US`, upper case like the database), loads live like the IP and domain lists, with no full reload; anything else reloads the whole configuration as before. A flow's countries are looked up when it starts, so a flow that started while no country filter was loaded is matched only once it ends and a new one starts.
 - IPv6 flows get no country.
 - A change of side, of the list or of the ports counted reloads the engine configuration and the counters start from zero; so does "clear counters". The country page's own Clear (`clear_country_counter` in the API, operator level) zeroes the country statistics alone; port, filter and flow counters stay.

@@ -161,7 +161,7 @@ A GET with nothing in its "Parameters" column takes none. "MIPS only" is the 6.6
 
 - a filter defined above it in the same file;
 - a filter of a file read before it;
-- a filter of a later list file that goes in as a GDP list (`tryRunXmltoGdp` on, a file of GDP-kind filters alone). A list over 8 MB is taken for one without being checked.
+- a filter of a later list file that goes in as a GDP list (`tryRunXmltoGdp` on, a file of GDP-kind filters alone; a `country.iso_code` list counts only with engine 2.11.60 / 2.9.75 or later, which pywww 1.50.66 / 1.48.74 asks the engine). A list over 8 MB is taken for one without being checked.
 
 `submitxml` (form and streamed) and `submit_instant` answer **400** to any other reference, one piece per problem joined by `; `, such as `chain 1 (P6): refers to a filter that is not defined: F9`; nothing is written and nothing is reloaded. `validate` reports the same problems. An older pywww does not check.
 
