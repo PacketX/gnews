@@ -5,7 +5,7 @@ The "Traffic › Countries" page (`get_country_counter` in the API) adds traffic
 ## What holds in both modes
 
 - **The unit is a flow**, not a packet. A flow is counted when it leaves the flow table: idle timeout (30 s by default), active timeout (7200 s), 5 s after a TCP FIN/RST, or when the counters are cleared. The page therefore lags the traffic by one timeout.
-- Each of a flow's two addresses is looked up once in the DB-IP country database (`dbip-country-YYYY-MM.mmdb`, replaceable under Settings › Services), giving a two-letter country or "not found". Private addresses, TEST-NET and unallocated space are not found.
+- Each of a flow's two addresses is looked up once in the DB-IP country database (`dbip-country-YYYY-MM.mmdb`, replaceable under Settings › Services), giving a two-letter country or "not found". Private addresses, TEST-NET and unallocated space are not found. A new database needs no engine restart: after the upload the engine reloads its configuration once and opens it (a second or two without forwarding; an instant config is cleared). Flows already open keep the country they were given; new ones use the new database.
 - A flow's packets and bytes are **both directions summed**. The flow's **first packet** sets its source → destination direction, and the port it arrived on is remembered.
 - IPv4 only. Flow tracking (`flow`) and `mmdb_country_counter` must be on and the database loaded.
 
