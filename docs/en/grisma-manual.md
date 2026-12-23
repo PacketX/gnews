@@ -4,7 +4,7 @@ GRISM-A Studio is the web interface of GRISM-A. GRISM-A is a packet broker on a 
 
 Enter `https://<the switch's management IP>/` in the browser; HTTP is redirected to HTTPS. The switch uses a certificate of its own, so the browser shows a security warning the first time.
 
-This manual covers GRISM-A Studio 2.437.1 and GRISM-A 6.1.261217.2 (agent 0.29.1). The screenshots are from a GRISM-AH6T48 (Edgecore AS5835-54X, PicOS 4.3.1.4, 48 SFP+ ports + 6 QSFP28 ports); other models have other port counts and other ports that can break out.
+This manual covers GRISM-A Studio 2.453.0 and GRISM-A 6.1.261223.1 (agent 0.29.2). The screenshots are from a GRISM-AH6T48 (Edgecore AS5835-54X, PicOS 4.3.1.4, 48 SFP+ ports + 6 QSFP28 ports); other models have other port counts and other ports that can break out.
 
 > 💡 GRISM-A is configured differently from GRISM: there are no chains, but one rules table per ingress; a rule has no "not" (`!F`); and what matches no rule of a table is not forwarded. The GRISM Studio Operations Manual does not apply to GRISM-A.
 
@@ -35,7 +35,7 @@ Controls an account's level does not allow are not shown, or the page says which
 
 ### 1.2 Layout
 
-![The top bar: the four workspaces, the alerts bell, the account menu](../img/grisma/en/topbar.png)
+![The top bar: the four workspaces, the alerts bell, the account menu; inside System, its four pages are in the row below](../img/grisma/en/topbar.png)
 
 The top bar, left to right:
 
@@ -43,8 +43,10 @@ The top bar, left to right:
 - **Overview**: a summary of the switch (chapter 2).
 - **Ports**: each port's link and traffic, and the transceivers (chapter 3).
 - **Pipeline**: filters, outputs, rules and macros, with the history and the saved configurations (chapter 4).
-- **System ▾**: a click slides out **Status**, **Alerts & events**, **Settings** and **Terminal** beside it (chapters 5–8); another click folds them.
+- **System**: opens with a second row holding **Status**, **Alerts & events**, **Settings** and **Terminal** (chapters 5–8), in view for as long as you are in System.
 - On the right: the **alerts bell** (the number of active alerts) and the **account menu**.
+
+Each workspace remembers the page it was left on: go elsewhere and back, and you are on the same page.
 
 The page footer gives the GRISM-A Studio and GRISM-A versions; quote them when reporting a problem. Each page has its own address (`https://<IP>/#ports`, for example), which can be bookmarked.
 
