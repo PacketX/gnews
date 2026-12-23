@@ -1,6 +1,6 @@
 # GRISM-A 系列(6.1)版本資訊
 
-GRISM-A 是白牌交換器(PicOS)上的封包代理:x86 機型(例如 AF6T48、AH6T48)與 ARM 機型(AS4610:AT4G24、AT4G48)。6.1 之前的版本為 5.x。其他系列的版本資訊:[ARM64 系列](release-dpdk.md)、[MIPS64 系列](release-mips.md)。
+GRISM-A 是白牌交換器(PicOS)上的封包代理:x86 機型(例如 AF6T48、AH6T48)與 ARM 機型(AS4610:AT4G24、AT4G48)。6.1 之前的版本為 5.x。其他系列的版本資訊:[GRISM ARM64 系列](release-dpdk.md)、[GRISM MIPS64 系列](release-mips.md)。
 
 ## GRISM-A-6.1.261217.2
 \- 新增功能 \-

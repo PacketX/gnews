@@ -1,6 +1,6 @@
 # GRISM-A line (6.1) release notes
 
-GRISM-A is the packet broker on white-box switches (PicOS): the x86 models (such as AF6T48, AH6T48) and the ARM ones (AS4610: AT4G24, AT4G48). The releases before 6.1 are 5.x. The other lines: [ARM64](/en/release-dpdk.md), [MIPS64](/en/release-mips.md).
+GRISM-A is the packet broker on white-box switches (PicOS): the x86 models (such as AF6T48, AH6T48) and the ARM ones (AS4610: AT4G24, AT4G48). The releases before 6.1 are 5.x. The other lines: [GRISM ARM64](/en/release-dpdk.md), [GRISM MIPS64](/en/release-mips.md).
 
 ## GRISM-A-6.1.261217.2
 \- function added \-
