@@ -2,6 +2,26 @@
 
 The MIPS64 models: G8S, G8, T12S, T20, F2T12, F4T4 and their MEC variants. The ARM64 models' notes are [here](/en/release-dpdk.md).
 
+## GRISM-6.6.261223.1
+\- function added \-
+- the country statistics and the country filter (country.iso_code) cover IPv6 connections
+- country lists are updated live, without a reload of the configuration
+- a new country database is taken without restarting the packet engine
+- the overview says what the configuration does from its rules, each sentence with the rows it comes from
+- the rules table points out rules that are never reached
+- a configuration whose chains use a filter that does not exist is refused with the reason, the running one stays as it is
+- a filter condition can have an id (optional)
+
+\- bug fixed \-
+- fix the results of a country filter on NetFlow and flow syslog
+- fix the ids of filter conditions being lost when a configuration was edited on the web page
+- fix pages moving sideways when switching between them; error messages are in the page's language
+
+\- item changed \-
+- the country filter now matches IPv6 packets too: where country rules are in use, check first that they are meant for IPv6 traffic as well
+- the top menu is two rows that stay in place; the overview's rules tables are one per chain
+
+
 ## GRISM-6.6.261220.1
 \- bug fixed \-
 - fix the direction of some connections possibly being the wrong way round in NetFlow and the connection statistics
