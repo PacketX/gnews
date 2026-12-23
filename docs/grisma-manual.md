@@ -4,7 +4,7 @@ GRISM-A Studio 是 GRISM-A 的網頁操作介面。GRISM-A 是裝在白牌交換
 
 在瀏覽器輸入 `https://<交換器的管理 IP>/` 即可;用 HTTP 連線會自動轉成 HTTPS。交換器使用自己簽發的憑證,第一次連線時瀏覽器會出現安全性警告。
 
-本手冊對應 GRISM-A Studio 2.453.0、GRISM-A 6.1.261223.1(agent 0.29.2)。畫面取自 GRISM-AH6T48(Edgecore AS5835-54X,PicOS 4.3.1.4,48 個 SFP+ 埠 + 6 個 QSFP28 埠);其他機型的埠數與可拆分的埠不同。
+本手冊對應 GRISM-A Studio 2.453.1、GRISM-A 6.1.261223.2(agent 0.29.3)。畫面取自 GRISM-AH6T48(Edgecore AS5835-54X,PicOS 4.3.1.4,48 個 SFP+ 埠 + 6 個 QSFP28 埠);其他機型的埠數與可拆分的埠不同。
 
 > 💡 GRISM-A 與 GRISM 的設定方式不同:沒有「鏈結」,而是每個入口一張規則表;規則裡沒有「非」(`!F`);一張表最後沒有命中的封包不轉送。GRISM Studio 操作手冊的內容不適用於 GRISM-A。
 
