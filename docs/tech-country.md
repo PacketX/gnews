@@ -70,7 +70,7 @@ G8S-MEC 與 Q16 兩台機器、四種設定的實測結果都與這張表一致�
   <configSet reboot="no"><args><countryLocalNetworks>203.0.113.0/24, 198.51.100.7, 2001:db8::/32</countryLocalNetworks></args></configSet>
   ```
   空元素表示清除。
-- **要統計的連接埠**(引擎 2.11.58 / 2.9.72、Studio 2.442.0 起):同一張卡片的「各國流量:要統計的連接埠」,不選就是全部,見下一節。API:
+- **要統計的連接埠**(引擎 2.11.58 / 2.9.72、Studio 2.442.0 起):同一張卡片的「國別流量:要統計的連接埠」,不選就是全部,見下一節。API:
   ```xml
   <configSet reboot="no"><args><countryPorts>P0,P2</countryPorts></args></configSet>
   ```
