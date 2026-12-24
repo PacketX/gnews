@@ -196,7 +196,7 @@ for port in g.get_json("/grism/task/get_statistics_json")["statistics"]:
 | `/grism/task/get_vxlan_correlation_table` | GET | 檢視 | — | VXLAN 對應表 |
 | `/grism/task/get_dns_response_ip_table` | GET | 檢視 | — | DNS 回應 IP 表 |
 | `/grism/task/get_dns_qry_name_resp_table` | GET | 檢視 | — | DNS 查詢名稱與回應表 |
-| `/grism/task/get_heartbeat_status` | GET | 檢視 | — | `heartbeat_status`:`[[序號, 是否正常], …]`,序號是「已啟用目標」中的位置 |
+| `/grism/task/get_heartbeat_status` | GET | 檢視 | — | `heartbeat_status`:`[[序號, 是否正常], …]`,每個已啟用的目標一筆;序號是該目標在整份清單中的位置(從 0 起算,停用的也算在內),不是它的 ID |
 | `/grism/task/get_encapsulationEncryptKey` | GET | 檢視 | — | 純文字:封裝加密金鑰 |
 | `/grism/task/renew_encapsulationEncryptKey` | GET | 操作 | — | 更換金鑰 |
 

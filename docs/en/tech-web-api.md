@@ -196,7 +196,7 @@ A GET with nothing in its "Parameters" column takes none. "MIPS only" is the 6.6
 | `/grism/task/get_vxlan_correlation_table` | GET | view | — | the VXLAN mapping table |
 | `/grism/task/get_dns_response_ip_table` | GET | view | — | the DNS response address table |
 | `/grism/task/get_dns_qry_name_resp_table` | GET | view | — | the DNS query name and response table |
-| `/grism/task/get_heartbeat_status` | GET | view | — | `heartbeat_status`: `[[n, up], …]`, n being the position among the *enabled* targets |
+| `/grism/task/get_heartbeat_status` | GET | view | — | `heartbeat_status`: `[[n, up], …]`, one row per enabled target, n being its position in the whole list (from 0, the switched-off ones counted), not its id |
 | `/grism/task/get_encapsulationEncryptKey` | GET | view | — | text: the encapsulation encryption key |
 | `/grism/task/renew_encapsulationEncryptKey` | GET | operator | — | replace the key |
 
