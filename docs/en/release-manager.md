@@ -2,6 +2,28 @@
 
 GRISM Manager is the management platform on a Linux host: one web page for many GRISM and GRISM-A nodes. The nodes' firmware: [GRISM ARM64 line](/en/release-dpdk.md), [GRISM MIPS64 line](/en/release-mips.md), [GRISM-A line](/en/release-grism-a.md). The NetFlow, Syslog and other plugins can be updated on their own: [plugin release notes](/en/release-manager-plugins.md).
 
+## GRISM-Manager-0.39.2
+\- new feature \-
+- a full package that brings ClickHouse, the database of the NetFlow and Syslog plugins; it goes onto the host only with one of the two, and needs no network then
+
+\- item changed \-
+- the Plugins page says why and what to do when the host cannot fetch ClickHouse
+
+\- installing and updating \-
+
+| for | file | how |
+|---|---|---|
+| a new installation | `grism-manager-0.39.2-full.tgz` | copy it to the host, unpack it and run grism-manager/deploy/install.sh as root |
+| an update | `grism-manager-0.39.2.tgz` | on the page: Settings › Firmware › this host; or run install.sh on the host again |
+
+\- please note \-
+- the host: Ubuntu 24.04 or 26.04 LTS on x86_64. INSTALL.en.md beside the file has every step.
+- the NetFlow and Syslog plugins need a CPU with AVX2; on a virtual machine set the CPU type to host or x86-64-v3.
+- a host without internet that was installed from the ordinary file can be given the full one on the Firmware page, and then the two plugins. A host that has ClickHouse needs no full package.
+- the nodes' firmware: 6.6.261029.1 (MIPS64), 7.6.261028.1 (ARM64) or 6.1 (GRISM-A), or later.
+- neither an installation nor an update touches the nodes' traffic.
+- the country and ASN data in the plugin is DB-IP Lite's (https://db-ip.com); other editions can be uploaded on the settings page.
+
 ## GRISM-Manager-0.39.1
 \- new feature \-
 - first release of GRISM Manager: one web page for many GRISM (ARM64, MIPS64) and GRISM-A nodes

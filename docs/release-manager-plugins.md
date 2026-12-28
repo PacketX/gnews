@@ -2,6 +2,33 @@
 
 GRISM Manager 的 NetFlow、Syslog 與過濾清單配送套件各自編號,可以單獨更新。GRISM Manager 安裝檔已附帶當時的版本,只有要單獨更新套件時才需要另外下載。管理平台本身見[GRISM Manager 版本資訊](release-manager.md)。
 
+## NetFlow 流量分析 1.18.3
+\- 項目變更 \-
+- 可使用 GRISM Manager 完整版內附的 ClickHouse 安裝,不需要網路
+- 主機無法下載 ClickHouse 時,會說明原因與處理方式
+
+\- 安裝與更新 \-
+- 檔案:`grism-manager-plugin-netflow-1.18.3.gmp`
+- 網頁:設定 › 套件 › 上傳套件檔(.gmp),再按「安裝」或「更新」;原有的資料與設定會保留。
+
+\- 注意事項 \-
+- 需要 GRISM Manager 0.39.1 以上;0.39.2 的安裝檔已附帶這個版本。
+- 主機沒有 ClickHouse 時會自動安裝:使用 GRISM Manager 完整版內附的,否則從 packages.clickhouse.com 下載。CPU 需要支援 AVX2;虛擬機請把 CPU 類型設為 host 或 x86-64-v3。
+- IP 國別與 ASN 資料來自 DB-IP Lite(https://db-ip.com)。
+
+## Syslog 分析 1.14.4
+\- 項目變更 \-
+- 可使用 GRISM Manager 完整版內附的 ClickHouse 安裝,不需要網路
+- 主機無法下載 ClickHouse 時,會說明原因與處理方式
+
+\- 安裝與更新 \-
+- 檔案:`grism-manager-plugin-syslog-1.14.4.gmp`
+- 網頁:設定 › 套件 › 上傳套件檔(.gmp),再按「安裝」或「更新」;原有的資料與設定會保留。
+
+\- 注意事項 \-
+- 需要 GRISM Manager 0.39.1 以上;0.39.2 的安裝檔已附帶這個版本。
+- 主機沒有 ClickHouse 時會自動安裝:使用 GRISM Manager 完整版內附的,否則從 packages.clickhouse.com 下載。CPU 需要支援 AVX2;虛擬機請把 CPU 類型設為 host 或 x86-64-v3。
+
 ## NetFlow 流量分析 1.18.2
 \- 新增功能 \-
 - 首次單獨釋出:接收節點的 NetFlow v5 / v9 / IPFIX,依節點、主機、對話、服務、國別與外部網路(ISP)呈現流量

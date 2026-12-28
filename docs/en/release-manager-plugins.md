@@ -2,6 +2,33 @@
 
 The NetFlow, Syslog and Filter lists plugins of GRISM Manager are numbered on their own and can be updated on their own. GRISM Manager's own file carries the versions of its day; download one here only to update that plugin alone. The platform itself: [GRISM Manager release notes](/en/release-manager.md).
 
+## NetFlow 1.18.3
+\- item changed \-
+- installs with the ClickHouse of GRISM Manager's full package, without a network
+- says why and what to do when the host cannot fetch ClickHouse
+
+\- installing and updating \-
+- file: `grism-manager-plugin-netflow-1.18.3.gmp`
+- on the page: Settings › Plugins › Upload a package (.gmp), then Install or Update; its data and settings stay.
+
+\- please note \-
+- needs GRISM Manager 0.39.1 or later; the 0.39.2 file carries this version already.
+- installs ClickHouse where the host has none: the one of GRISM Manager's full package, else from packages.clickhouse.com. The CPU needs AVX2; on a virtual machine set its type to host or x86-64-v3.
+- the country and ASN data is DB-IP Lite's (https://db-ip.com).
+
+## Syslog 1.14.4
+\- item changed \-
+- installs with the ClickHouse of GRISM Manager's full package, without a network
+- says why and what to do when the host cannot fetch ClickHouse
+
+\- installing and updating \-
+- file: `grism-manager-plugin-syslog-1.14.4.gmp`
+- on the page: Settings › Plugins › Upload a package (.gmp), then Install or Update; its data and settings stay.
+
+\- please note \-
+- needs GRISM Manager 0.39.1 or later; the 0.39.2 file carries this version already.
+- installs ClickHouse where the host has none: the one of GRISM Manager's full package, else from packages.clickhouse.com. The CPU needs AVX2; on a virtual machine set its type to host or x86-64-v3.
+
 ## NetFlow 1.18.2
 \- new feature \-
 - first release on its own: takes the nodes' NetFlow v5 / v9 / IPFIX and shows traffic by node, host, conversation, service, country and outside network (ISP)
