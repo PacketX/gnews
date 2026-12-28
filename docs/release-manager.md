@@ -1,6 +1,6 @@
 # GRISM Manager 版本資訊
 
-GRISM Manager 是安裝在 Linux 主機上的管理平台,在一個網頁上管理多台 GRISM 與 GRISM-A 設備。設備韌體的版本資訊:[GRISM ARM64 系列](release-dpdk.md)、[GRISM MIPS64 系列](release-mips.md)、[GRISM-A 系列](release-grism-a.md)。
+GRISM Manager 是安裝在 Linux 主機上的管理平台,在一個網頁上管理多台 GRISM 與 GRISM-A 設備。設備韌體的版本資訊:[GRISM ARM64 系列](release-dpdk.md)、[GRISM MIPS64 系列](release-mips.md)、[GRISM-A 系列](release-grism-a.md)。NetFlow、Syslog 等套件也可以單獨更新,見[GRISM Manager 套件版本資訊](release-manager-plugins.md)。
 
 ## GRISM-Manager-0.39.1
 \- 新增功能 \-

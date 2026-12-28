@@ -1,6 +1,6 @@
 # GRISM Manager release notes
 
-GRISM Manager is the management platform on a Linux host: one web page for many GRISM and GRISM-A nodes. The nodes' firmware: [GRISM ARM64 line](/en/release-dpdk.md), [GRISM MIPS64 line](/en/release-mips.md), [GRISM-A line](/en/release-grism-a.md).
+GRISM Manager is the management platform on a Linux host: one web page for many GRISM and GRISM-A nodes. The nodes' firmware: [GRISM ARM64 line](/en/release-dpdk.md), [GRISM MIPS64 line](/en/release-mips.md), [GRISM-A line](/en/release-grism-a.md). The NetFlow, Syslog and other plugins can be updated on their own: [plugin release notes](/en/release-manager-plugins.md).
 
 ## GRISM-Manager-0.39.1
 \- new feature \-
