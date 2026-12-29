@@ -1,6 +1,33 @@
 # GRISM Manager 版本資訊
 
-GRISM Manager 是安裝在 Linux 主機上的管理平台,在一個網頁上管理多台 GRISM 與 GRISM-A 設備。設備韌體的版本資訊:[GRISM ARM64 系列](release-dpdk.md)、[GRISM MIPS64 系列](release-mips.md)、[GRISM-A 系列](release-grism-a.md)。NetFlow、Syslog 等套件也可以單獨更新,見[GRISM Manager 套件版本資訊](release-manager-plugins.md)。
+GRISM Manager 是安裝在 Linux 主機上的管理平台,在一個網頁上管理多台 GRISM 與 GRISM-A 設備。設備韌體的版本資訊:[GRISM ARM64 系列](release-dpdk.md)、[GRISM MIPS64 系列](release-mips.md)、[GRISM-A 系列](release-grism-a.md)。
+
+## GRISM-Manager-0.41.0
+\- 新增功能 \-
+- NetFlow、Syslog 與過濾清單改為內建:在「設定 › 功能與授權」按「啟用」即可使用,不必再安裝套件
+- 更新 GRISM Manager 時,使用中的功能會一起更新,資料與設定都保留
+- 威脅名單可設定不計算的對象:應用程式、位址、網段或網域(「設定 › 一般 › PacketX Feed」),預設排除 Squarespace
+
+\- 項目變更 \-
+- 加密盤點的 IPsec 通道:只列出傳過資料的通道;只來詢問、沒有建立通道的來源,每台伺服器合併成一列
+- 不再單獨釋出套件檔
+
+\- 安裝與更新 \-
+
+| 用途 | 檔案 | 方式 |
+|---|---|---|
+| 全新安裝 | `grism-manager-0.41.0-full.tgz` | 複製到主機,解開後以 root 執行 grism-manager/deploy/install.sh |
+| 更新 | `grism-manager-0.41.0.tgz` | 網頁:設定 › 韌體 › 本機;或在主機上重新執行 install.sh |
+
+\- 注意事項 \-
+- 主機需求:Ubuntu 24.04 或 26.04 LTS,x86_64。完整步驟見安裝檔旁的 INSTALL.md。
+- NetFlow 與 Syslog 需要支援 AVX2 的 CPU;虛擬機請把 CPU 類型設為 host 或 x86-64-v3。
+- 原本用一般版安裝、主機又無法上網時,可在韌體頁上傳完整版,之後就能啟用這兩項功能。主機已有 ClickHouse 時不需要完整版。
+- 節點韌體需為 6.6.261029.1(MIPS64)、7.6.261028.1(ARM64)、6.1(GRISM-A)以上。
+- 從 0.40.0 更新後,原本的授權、試用天數與啟用狀態都不變。
+- NetFlow 與 Syslog 的授權:第一次啟用後各可試用 30 天。把「設定 › 功能與授權」上的主機碼提供給 PacketX,收到授權檔後在同一頁輸入,不需要網路。沒有授權時只停止收集新資料,已存的仍可查詢。
+- 安裝與更新不影響節點的流量。
+- 內附的 IP 國別與 ASN 資料來自 DB-IP Lite(https://db-ip.com),可在設定頁上傳其他版本。
 
 ## GRISM-Manager-0.40.0
 \- 新增功能 \-

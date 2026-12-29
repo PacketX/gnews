@@ -8,7 +8,6 @@
     - [GRISM MIPS64 系列(6.x)](release-mips.md)
     - [GRISM-A 系列(6.1)](release-grism-a.md)
     - [GRISM Manager](release-manager.md)
-    - [GRISM Manager 套件](release-manager-plugins.md)
 - 技術筆記
   - [JA4 指紋:計算、驗證與踩過的坑](tech-ja4.md)
   - [多核心下的 strtok](tech-strtok.md)
