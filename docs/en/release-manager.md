@@ -43,13 +43,6 @@ GRISM Manager is the management platform on a Linux host: one web page for many 
 - account levels, TACACS+ / RADIUS sign-in, a management access list, an audit trail, notifications
 - the host's own state and network settings, files, storage for the nodes, GRISM cards in the host
 
-\- installing and updating \-
-
-| for | file | how |
-|---|---|---|
-| a new installation | `grism-manager-0.40.0-full.tgz` | copy it to the host, unpack it and run grism-manager/deploy/install.sh as root |
-| an update | `grism-manager-0.40.0.tgz` | on the page: Settings › Firmware › this host; or run install.sh on the host again |
-
 \- please note \-
 - the host: Ubuntu 24.04 or 26.04 LTS on x86_64. INSTALL.en.md beside the file has every step.
 - the NetFlow and Syslog plugins need a CPU with AVX2; on a virtual machine set the CPU type to host or x86-64-v3.

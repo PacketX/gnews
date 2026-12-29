@@ -43,13 +43,6 @@ GRISM Manager 是安裝在 Linux 主機上的管理平台,在一個網頁上管�
 - 帳號分級、TACACS+ / RADIUS 登入、管理存取清單、稽核紀錄、通知管理
 - 主機狀態與網路設定、檔案管理、節點儲存空間、主機內 GRISM 卡的管理
 
-\- 安裝與更新 \-
-
-| 用途 | 檔案 | 方式 |
-|---|---|---|
-| 全新安裝 | `grism-manager-0.40.0-full.tgz` | 複製到主機,解開後以 root 執行 grism-manager/deploy/install.sh |
-| 更新 | `grism-manager-0.40.0.tgz` | 網頁:設定 › 韌體 › 本機;或在主機上重新執行 install.sh |
-
 \- 注意事項 \-
 - 主機需求:Ubuntu 24.04 或 26.04 LTS,x86_64。完整步驟見安裝檔旁的 INSTALL.md。
 - NetFlow 與 Syslog 套件需要支援 AVX2 的 CPU;虛擬機請把 CPU 類型設為 host 或 x86-64-v3。
