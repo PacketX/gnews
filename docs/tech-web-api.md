@@ -314,6 +314,8 @@ for port in g.get_json("/grism/task/get_statistics_json")["statistics"]:
 |---|---|---|---|---|
 | `/grism/task/get_switch_interface` | GET | 檢視 | — | 各埠:啟用、連線、速率、FEC(`fec` 設定值、`fec_oper` 實際值)、`state`(交換器的埠狀態,`Reset` 表示沒有建立)、`fec_support`(這個速率可用的 FEC)與 `fec_support_by_speed`、光模組資訊;頂層 `active` 是交換器實際讀的設定檔(`normal.config`、`custom.config` 或預設檔之一) |
 | `/grism/task/set_switch_interface` | POST | 設定 | JSON:各埠設定 | 逐埠修改一般設定檔;速率跑不了的 FEC(例如 100G 配 FC)回 400,不寫入、不重啟交換器;交換器讀的不是 `normal.config` 時回 409(先用 `set_cpss_config_default` 切過去),否則寫了也不會生效 |
+| `/grism/task/get_switch_interface_grisma` | GET | 檢視 | — | 搭配 GRISM-A 的模式(僅 Q16):`supported`、`active`、目前的線路 `trunks`、可用的介面 `cages` 與兩個 GRISM-A 帳號欄位 `servers`(不含密碼,`password` 只說有沒有) |
+| `/grism/task/set_switch_interface_grisma` | POST | 設定 | JSON:`trunks` 一或兩條 `{port, speed, fec, vlan, ports, use}`(`ports` 是 GRISM-A `extend_grism` 的 in,`vlan` 是起始 VLAN,`use` 是要用的介面,省略為全部);`servers` `{ga1: {ip, user, passhash}}` 選填;`enable: false` 改回一般模式;`preview: true` 只回報會變更什麼 | 自動設定交換器、Vport、本機介面的 VLAN 與交換器對應,並重啟交換器(Vport 有增減時也重啟封包引擎)。回 `add` `drop` `move` `used` `engine`;有 run.xml 用到會拿掉的 Vport 時回 409,不寫入 |
 | `/grism/task/get_switch_interface_custom` | GET | 檢視 | — | 純文字:自訂設定檔 |
 | `/grism/task/submit_switch_interface_custom` | POST | 設定 | 請求本文即設定檔內容 | 寫入自訂設定檔;交換器讀的不是 `custom.config` 時回 409 |
 | `/grism/task/get_cpss_config_list` | GET | 檢視 | — | 可用的設定檔(`normal.config`、`custom.config` 與各預設檔)與目前使用的是哪一個 |

@@ -582,6 +582,8 @@ The "E-mail" card mails the same alerts: the SMTP server, the encryption (STARTT
 
 **SNMP**: the v1/v2c read community and the **SNMPv3 users** (SHA / MD5 authentication, AES / DES privacy, and the least security each user requires). Every user is read-only: **SNMP write is off**. The factory users have the same passwords on every device, so set your own where an untrusted network can reach it; these settings survive a firmware update. The same card hands out GRISM's **MIB file** for a network management system.
 
+**Switch interfaces, with a GRISM-A (Q16)**: one 40/100G port (0/1, 0/5, 0/9 or 0/13) becomes the link to a GRISM-A, whose ports are then VPORTs of this device. Choose the mode "with a GRISM-A" and give the link's port, speed, FEC, the first VLAN and the GRISM-A's ports, of which you may take only some. The check lists what would change; after the confirmation the switch, the VPORTs and the packet engine are set in one go. The page shows the `extend_grism` line the GRISM-A needs, to copy (the first VLAN and the order of the ports must be the same at both ends); its address may be given later. If the running configuration uses a VPORT that would go, it is named and nothing is changed.
+
 > ⚠️ **Switch interfaces**: every write restarts the switch service, during which **every port is down for about 20 seconds**. If the service stops on its own you see sixteen dark ports with the packet engine itself fine — the same card's restart brings it back.
 
 ### 6.4 Crash debugging
