@@ -2,6 +2,35 @@
 
 GRISM-A is the packet broker on white-box switches (PicOS): the x86 models (such as AF6T48, AH6T48) and the ARM ones (AS4610: AT4G24, AT4G48). The releases before 6.1 are 5.x. The other lines: [GRISM ARM64](/en/release-dpdk.md), [GRISM MIPS64](/en/release-mips.md).
 
+## GRISM-A-6.1.261231.4
+\- function added \-
+- the extend_grism macro carries frames with any number of VLAN tags
+
+\- bug fixed \-
+- fix a port switched on or off by a linked GRISM making a revision of the configuration
+
+\- item changed \-
+- Ports in the top menu is Traffic now, after Pipeline, as in GRISM Studio
+- the pages of Pipeline and Traffic are switched in the menu's second row
+- undo, check and commit are shown only on the pages that edit the configuration
+- the port settings say when a port is off outside the configuration; the page asks before it is left with changes not committed
+
+\- how to update \-
+
+| running | switch | file | how |
+|---|---|---|---|
+| 5.x | x86 (PicOS 2.11, 4.x) | `amd64/grism-a-from-go-6.1.261231.4-amd64.tar.gz` | the firmware upgrade of its own web page; it restarts twice by itself |
+| 5.x | AS4610 (AT4G24, AT4G48) | `arm/grism-a-from-go-6.1.261231.4-armel.tar.gz` | the firmware upgrade of its own web page; it restarts twice by itself |
+| 6.1 | x86 (PicOS 2.11, 4.x) | `amd64/grism-a-agent-6.1.261231.4-amd64.tgz` | System → Settings → Firmware, or GRISM Manager |
+| 6.1 | AS4610 (AT4G24, AT4G48) | `arm/grism-a-agent-6.1.261231.4-armel.tgz` | System → Settings → Firmware, or GRISM Manager |
+
+\- please note \-
+- the x86 files are the same for an older and a newer PicOS (2.11 and 4.x).
+- the update keeps the rules, the accounts and the SNMP, NTP and TACACS+ settings; on a switch the package cannot run on, nothing is changed.
+- on a new switch install 5.x first, then update to 6.1.
+- a 5.x upgrade file uploaded to the firmware page goes back to 5.x.
+- an update from 5.x changes the web page's certificate; the browser asks once more.
+
 ## GRISM-A-6.1.261223.3
 \- bug fixed \-
 - fix pages moving sideways when switching between them
