@@ -2,6 +2,35 @@
 
 GRISM Manager is the management platform on a Linux host: one web page for many GRISM and GRISM-A nodes. The nodes' firmware: [GRISM ARM64 line](/en/release-dpdk.md), [GRISM MIPS64 line](/en/release-mips.md), [GRISM-A line](/en/release-grism-a.md).
 
+## GRISM-Manager-0.46.1
+\- new feature \-
+- the Nodes page opens the Studios of up to four nodes at once, as tabs or side by side
+- Bypass switching: asks a GRISM at a set interval whether it answers, and puts the GRISM-A switches you name on the chosen configuration when it does not (switch it on under Settings › Features and licences)
+- NetFlow, Inbound: the services outside addresses reach, and whether a source looks like a browser, a program or a scanning tool
+- NetFlow detects short connections from outside, again and again
+- Syslog shows the TLS fingerprints of connections coming in, and knows more scanning tools and programs
+
+\- item changed \-
+- the filter lists' page is among the settings once they are switched on
+- what is new in a node's own Studio, such as the switch with a GRISM-A, needs the node's new firmware
+
+\- installing and updating \-
+
+| for | file | how |
+|---|---|---|
+| a new installation | `grism-manager-0.46.1-full.tgz` | copy it to the host, unpack it and run grism-manager/deploy/install.sh as root |
+| an update | `grism-manager-0.46.1.tgz` | on the page: Settings › Firmware › this host; or run install.sh on the host again |
+
+\- please note \-
+- the host: Ubuntu 24.04 or 26.04 LTS on x86_64. INSTALL.en.md beside the file has every step.
+- NetFlow and Syslog need a CPU with AVX2; on a virtual machine set the CPU type to host or x86-64-v3.
+- a host without internet that was installed from the ordinary file can be given the full one on the Firmware page, and then the two can be switched on. A host that has ClickHouse needs no full package.
+- the nodes' firmware: 6.6.261029.1 (MIPS64), 7.6.261028.1 (ARM64) or 6.1 (GRISM-A), or later. An ARM64 GRISM asked by Bypass switching needs 7.6.261217.1 or later.
+- after an update from an earlier version the licences, the trial's days and what is switched on are as they were.
+- licences for NetFlow and Syslog: each can be tried for 30 days from when it is first switched on. Give PacketX the host code on Settings › Features and licences and enter the file you get back on the same page; no network is needed. Without one only the taking in of new data stops.
+- neither an installation nor an update touches the nodes' traffic.
+- the country and ASN data that comes along is DB-IP Lite's (https://db-ip.com); other editions can be uploaded on the settings page.
+
 ## GRISM-Manager-0.41.0
 \- new feature \-
 - NetFlow, Syslog and the filter lists are built in: switch them on under Settings › Features and licences, with nothing to install
