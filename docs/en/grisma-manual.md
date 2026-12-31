@@ -35,18 +35,18 @@ Controls an account's level does not allow are not shown, or the page says which
 
 ### 1.2 Layout
 
-![The top bar: the four workspaces, the alerts bell, the account menu; inside System, its four pages are in the row below](../img/grisma/en/topbar.png)
+![The top bar: the four workspaces, the alerts bell, the account menu; the row below holds the pages of the workspace that is open](../img/grisma/en/topbar.png)
 
 The top bar, left to right:
 
 - **GRISM-A** and the model's short name (H6T48, for example).
 - **Overview**: a summary of the switch (chapter 2).
-- **Ports**: each port's link and traffic, and the transceivers (chapter 3).
 - **Pipeline**: filters, outputs, rules and macros, with the history and the saved configurations (chapter 4).
-- **System**: opens with a second row holding **Status**, **Alerts & events**, **Settings** and **Terminal** (chapters 5–8), in view for as long as you are in System.
+- **Traffic**: each port's link and traffic, and the transceivers (chapter 3).
+- **System**: the status, alerts & events, settings and the terminal (chapters 5–8).
 - On the right: the **alerts bell** (the number of active alerts) and the **account menu**.
 
-Each workspace remembers the page it was left on: go elsewhere and back, and you are on the same page.
+In **Pipeline**, **Traffic** and **System** a second row below holds the workspace's pages and stays in view. Each workspace remembers the page it was left on: go elsewhere and back, and you are on the same page.
 
 The page footer gives the GRISM-A Studio and GRISM-A versions; quote them when reporting a problem. Each page has its own address (`https://<IP>/#ports`, for example), which can be bookmarked.
 
@@ -74,8 +74,8 @@ The figures along the top:
 
 | Card | What it shows | A click opens |
 |---|---|---|
-| Links up | ports with link / ports enabled | Ports |
-| Traffic in · out | the in and out traffic of every port together | Ports |
+| Links up | ports with link / ports enabled | Traffic |
+| Traffic in · out | the in and out traffic of every port together | Traffic |
 | Active alerts | the alerts in force; red while one is not acknowledged | Alerts & events |
 | Pipeline | the running revision and who committed it | History |
 | CPU, Memory, Temperature | the switch's own load and its highest temperature | — |
@@ -90,11 +90,11 @@ The four cards below:
 
 ---
 
-## 3. Ports
+## 3. Traffic
 
 ### 3.1 The port list
 
-![Ports: the front panel and the list](../img/grisma/en/ports.png)
+![Traffic: the front panel and the list of ports](../img/grisma/en/ports.png)
 
 At the top, a picture of the front panel: odd ports in the upper row, even ports in the lower one, the QSFP28 ports as a group on the right, and the ports of a breakout in a row of their own. The colours are **up**, **down** and **disabled**, and a port with a transceiver is marked; hovering over a port shows its interface name, speed and transceiver.
 
@@ -120,11 +120,11 @@ With a transceiver plugged in, the **Module** part below gives its type, vendor/
 
 ### 3.3 Transceivers
 
-The **Transceivers** tab of the Ports page lists the modules in every cage. The values are read from the modules (digital diagnostics) every 30 seconds and judged against each module's own alarm and warning thresholds; hovering over a value shows them. A QSFP's values are per lane.
+The **Transceivers** page of Traffic lists the modules in every cage. The values are read from the modules (digital diagnostics) every 30 seconds and judged against each module's own alarm and warning thresholds; hovering over a value shows them. A QSFP's values are per lane.
 
 ![Transceivers](../img/grisma/en/optics.png)
 
-**no light** in the state column means the port is down and its receiver sees nothing: no fibre, or nothing lit at the other end. When a module is in a bad state, the tab's label shows ⚠ and a count.
+**no light** in the state column means the port is down and its receiver sees nothing: no fibre, or nothing lit at the other end. When a module is in a bad state, ⚠ and a count stand beside **Transceivers** in the second row.
 
 ---
 
@@ -137,11 +137,11 @@ GRISM-A's packet-processing configuration is one text, made of four kinds of ele
 - **Rules**: one table per ingress, saying where the packets that come in on those ports and match which filters go.
 - **Macros**: common functions (Extend GRISM, Disabled ports, for example) that expand into flows of their own.
 
-The Rules, Filters, Outputs and Macros tabs are tables; the Text tab is the same configuration as text. An edit on either side shows on the other.
+The Rules, Filters, Outputs and Macros pages are tables; the Text page is the same configuration as text. An edit on either side shows on the other.
 
 ### 4.0 Editing, checking and committing
 
-The bar at the top of the page shows the state of the edit, with the buttons on the right (operator and above):
+Rules, Filters, Outputs, Macros, Text and Compare have a bar at the top that shows the state of the edit, with the buttons on the right (operator and above). OpenFlow, History and Export / Import have none; while something is not committed, a dot stands beside **Pipeline** in the top bar.
 
 - The state: **Same as running (#N)**, **Not committed: +a −r lines**, or **Running changed** (someone or something changed the running configuration after this editing began).
 - **↶ ↷**: undo and redo (Ctrl+Z / Ctrl+Shift+Z work too).
@@ -149,7 +149,7 @@ The bar at the top of the page shows the state of the edit, with the buttons on 
 - **Check**: has the compiler on the switch (x2s) check the configuration as it stands; the switch is not changed.
 - **Commit…**: opens the commit dialog (section 4.7).
 
-The numbers beside the tabs count the rules, filters, outputs and macros; the one beside Compare is the number of lines that differ from the running configuration.
+The numbers beside the pages in the second row count the rules, filters, outputs and macros; the one beside Compare is the number of lines that differ from the running configuration.
 
 > ⚠️ Changes not committed exist only in this browser page; they are not stored on the switch, and a reload of the page loses them.
 
