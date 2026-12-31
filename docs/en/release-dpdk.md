@@ -2,6 +2,31 @@
 
 The ARM64 models: Q16, F3T1G4, T4G12, H2. The MIPS64 models' notes are [here](/en/release-mips.md).
 
+## GRISM-7.6.261231.4
+\- function added \-
+- the settings page has a search (Ctrl+K)
+- SNMP: CPU, memory and disk use, and the state of fans and power supplies
+- the TLS log can name the key exchange, and records IPsec's IKE negotiation
+- the traffic page marks a port's WAN / LAN side and the LOOP ports
+- Q16: the switch has a mode "with a GRISM-A": one 40G / 100G link to a GRISM-A makes its ports virtual ports of the Q16; the traffic page draws the link and the state of each port
+
+\- bug fixed \-
+- firewall syslog block (grism_syslogd): a burst of block records no longer piles up, and a full block table no longer slows forwarding
+- fix memory use growing over time with the firewall block in use or with frequent queries
+- fix the country statistics and NetFlow possibly standing still after a capture file was replayed
+- fix downloads of larger files breaking off after an update
+- fix the state shown for heartbeat targets when another one is switched off
+- fix the SNMP objects for fan and temperature alerts not following the actual state on some models
+- fix the settings of added virtual ports (description, side and others) being lost, and removed ones coming back, at a firmware update (check them once more after updating from an earlier version to this one)
+- fix added virtual ports standing at the end of the list
+- fix the packet engine not starting after a LOOP port's description was changed
+
+\- item changed \-
+- the default configuration leaves the LOOP ports' description empty; one that is set is kept at an update
+- the country traffic page's Chinese name is 國別流量
+- the operating system's own older SSH service, not in use, is switched off; signing in and the host keys stay the same
+
+
 ## GRISM-7.6.261223.1
 \- function added \-
 - the country statistics and the country filter (country.iso_code) cover IPv6 connections

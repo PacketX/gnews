@@ -2,6 +2,28 @@
 
 The MIPS64 models: G8S, G8, T12S, T20, F2T12, F4T4 and their MEC variants. The ARM64 models' notes are [here](/en/release-dpdk.md).
 
+## GRISM-6.6.261231.1
+\- function added \-
+- the settings page has a search (Ctrl+K)
+- SNMP: CPU, memory and disk use, and the state of fans and power supplies
+- the TLS log can name the key exchange, and records IPsec's IKE negotiation
+- the traffic page marks a port's WAN / LAN side and the LOOP ports
+
+\- bug fixed \-
+- firewall syslog block (grism_syslogd): a burst of block records no longer piles up, and a full block table no longer slows forwarding
+- fix memory use growing over time with the firewall block in use or with frequent queries
+- fix the country statistics and NetFlow possibly standing still after a capture file was replayed
+- fix downloads of larger files breaking off after an update
+- fix the state shown for heartbeat targets when another one is switched off
+- fix the SNMP objects for fan and temperature alerts not following the actual state on some models
+- fix the country statistics and NetFlow counting fewer packets than the ports
+- fix the ports' counters not going back to zero when the counters are cleared
+
+\- item changed \-
+- the default configuration leaves the LOOP ports' description empty; one that is set is kept at an update
+- the country traffic page's Chinese name is 國別流量
+
+
 ## GRISM-6.6.261223.1
 \- function added \-
 - the country statistics and the country filter (country.iso_code) cover IPv6 connections
