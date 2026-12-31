@@ -104,6 +104,24 @@ Two things worth knowing:
 
 A browser update changes these values (the order of extensions, or a post-quantum key exchange being switched on, is enough), so treat them as one day's measurement of one version rather than a permanent list, and measure your own with `tools/test/ja4.py` or the device's DPI SSL syslog. GRISM Manager's syslog analysis plugin carries this set and marks it "PacketX measured" on the page.
 
+## Scanning tools and libraries measured
+
+For what connects in from outside, JA4 tells a browser from a program, but not always an attack tool from an ordinary service: most tools use the TLS their language comes with. Only a few have a fingerprint of their own. Measured on 2026-12-31, each run once in a container against a server of our own:
+
+| Tool | Note | JA4 |
+|---|---|---|
+| nmap | `-sV`, the ssl scripts | `t13d781100_ab95583b6d39_d41ae481755e` |
+| masscan | `--banners` | `t11d200900_0bf03fa604e3_c3f51f8b1329` |
+| sqlmap 1.7 |  | `t12d280700_d943125447b4_e7e480e5a997` |
+| JARM probe | the first of its ten hellos; `ja4_b` is `ea0618708e31` for most | `t13d6912hq_ea0618708e31_1da015a32102` |
+| zgrab2, ffuf, gobuster | the same for any program of Go before 1.21 | `t13d190900_9dc949149365_97f8aa674fd9` |
+| Go 1.25 |  | `t13d131100_f57a46bbacb6_ab7e3b40a677` |
+| Python 3.11 / 3.12 urllib and aiohttp, Perl, ab, hydra | OpenSSL 3's own list | `t13d311100_e8f1e7e78f70_d41ae481755e` |
+| Python requests 2.28 |  | `t13d4312h1_c7886603b240_b26ce05bbdd6` |
+
+- A connection to an address, with no site named, has `i` as the fourth character instead of `d`, and one extension fewer; `ja4_b` and `ja4_c` stay the same, so those two parts can be compared alone.
+- To recognise a scan, look at behaviour too: many fingerprints from one address, SSL 3.0 or TLS 1.0 tried, connections that send nothing, very short connections again and again. The "Inbound" tab of GRISM Manager's NetFlow page puts both together.
+
 ## The tools
 
 | Tool | Use |
